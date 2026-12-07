@@ -1,0 +1,94 @@
+name: 'quantumsafe'
+description: 'Find cryptography that quantum computers will break (RSA, ECDSA, ECDH, Ed25519, X25519) and get the post-quantum fix'
+author: 'Fábio Guerreiro'
+
+branding:
+  icon: 'shield'
+  color: 'purple'
+
+inputs:
+  path:
+    description: 'Folder to scan (default: repo root)'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Fail the step when a finding is at this level or above: high, medium, low, never'
+    required: false
+    default: 'high'
+  sarif-file:
+    description: 'Also write SARIF to this path, for github/codeql-action/upload-sarif'
+    required: false
+    default: ''
+
+outputs:
+  high:
+    description: 'Number of high-priority findings (key exchange, encryption, committed private keys)'
+    value: ${{ steps.scan.outputs.high }}
+  medium:
+    description: 'Number of medium-priority findings (signatures, keys)'
+    value: ${{ steps.scan.outputs.medium }}
+  low:
+    description: 'Number of low-priority findings (AES-128, 3DES)'
+    value: ${{ steps.scan.outputs.low }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run quantumsafe
+      id: scan
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+      run: |
+        # Run the release this action is pinned to, so @v0.1.0 means the same scanner every time
+        VERSION=$(jq -r .version "$GITHUB_ACTION_PATH/package.json" 2>/dev/null || echo "")
+        if [ -n "$VERSION" ] && npm view "quantumsafe@$VERSION" version >/dev/null 2>&1; then
+          SPEC="quantumsafe@$VERSION"
+        else
+          echo "::warning::quantumsafe@${VERSION:-?} is not on npm (action pinned to a branch?); using quantumsafe@latest"
+          SPEC="quantumsafe@latest"
+        fi
+
+        RESULT=$(npx -y "$SPEC" "$SCAN_PATH" --json --fail-on never)
+        if [ -n "$SARIF_FILE" ]; then
+          npx -y "$SPEC" "$SCAN_PATH" --sarif --fail-on never > "$SARIF_FILE"
+        fi
+
+        HIGH=$(echo "$RESULT" | jq -r '.summary.high')
+        MEDIUM=$(echo "$RESULT" | jq -r '.summary.medium')
+        LOW=$(echo "$RESULT" | jq -r '.summary.low')
+        SAFE=$(echo "$RESULT" | jq -r '.summary.info')
+        echo "high=$HIGH" >> "$GITHUB_OUTPUT"
+        echo "medium=$MEDIUM" >> "$GITHUB_OUTPUT"
+        echo "low=$LOW" >> "$GITHUB_OUTPUT"
+
+        # Inline annotations on the files
+        echo "$RESULT" | jq -r '.findings[] | select(.priority != "info") |
+          "::\(if .priority == "high" then "error" elif .priority == "medium" then "warning" else "notice" end) file=\(.file),line=\(.line),col=\(.column),title=quantumsafe (\(.priority))::\(.message). \(.fix)"' | head -50
+
+        {
+          if [ $((HIGH + MEDIUM + LOW)) -eq 0 ]; then
+            echo "### ✅ quantumsafe: no quantum-vulnerable cryptography found"
+          else
+            echo "### quantumsafe: $HIGH high · $MEDIUM medium · $LOW low"
+            echo ""
+            echo "| Priority | Where | What |"
+            echo "|---|---|---|"
+            echo "$RESULT" | jq -r '.findings[] | select(.priority != "info") | "| \(.priority) | `\(.file):\(.line)` | \(.message) |"' | head -50
+            echo ""
+            echo "**high**: key exchange and encryption, which data recorded today can be decrypted from later. Fix first."
+          fi
+          if [ "$SAFE" -gt 0 ]; then
+            echo ""
+            echo "Already post-quantum: $SAFE"
+          fi
+        } >> "$GITHUB_STEP_SUMMARY"
+
+        case "$FAIL_ON" in
+          high)   [ "$HIGH" -gt 0 ] && exit 1 ;;
+          medium) [ $((HIGH + MEDIUM)) -gt 0 ] && exit 1 ;;
+          low)    [ $((HIGH + MEDIUM + LOW)) -gt 0 ] && exit 1 ;;
+        esac
+        exit 0

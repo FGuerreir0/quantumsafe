@@ -1,0 +1,20 @@
+{
+  "name": "quantumsafe",
+  "displayName": "quantumsafe",
+  "version": "0.1.0",
+  "description": "Stops Claude writing new code with cryptography that quantum computers will break (RSA, ECDSA, ECDH, Ed25519, X25519) and points it to ML-KEM, ML-DSA and hybrid TLS. A hook on every edit plus an MCP server. Zero dependencies.",
+  "author": {
+    "name": "Fábio Guerreiro",
+    "url": "https://github.com/FGuerreir0"
+  },
+  "homepage": "https://fguerreir0.github.io/quantumsafe/",
+  "repository": "https://github.com/FGuerreir0/quantumsafe",
+  "license": "MIT",
+  "keywords": ["security", "cryptography", "post-quantum", "pqc", "ml-kem", "ml-dsa", "hooks", "mcp"],
+  "mcpServers": {
+    "quantumsafe": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/cli.js", "mcp"]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.FGuerreir0/quantumsafe",
+  "title": "quantumsafe",
+  "description": "Finds cryptography that quantum computers will break and gives AI agents the post-quantum replacement.",
+  "repository": {
+    "url": "https://github.com/FGuerreir0/quantumsafe",
+    "source": "github"
+  },
+  "websiteUrl": "https://fguerreir0.github.io/quantumsafe/",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "quantumsafe",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

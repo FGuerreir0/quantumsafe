@@ -1,0 +1,17 @@
+{
+  "description": "quantumsafe: after an edit, tells Claude when the code it just wrote uses cryptography that quantum computers will break, and what to use instead. Never blocks; fails open.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/cli.js\" hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

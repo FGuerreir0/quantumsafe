@@ -1,0 +1,28 @@
+{
+  "name": "quantumsafe",
+  "description": "quantumsafe: post-quantum cryptography checks for Claude Code.",
+  "owner": {
+    "name": "Fábio Guerreiro",
+    "url": "https://github.com/FGuerreir0"
+  },
+  "plugins": [
+    {
+      "name": "quantumsafe",
+      "displayName": "quantumsafe",
+      "source": {
+        "source": "npm",
+        "package": "quantumsafe"
+      },
+      "description": "Stops Claude writing new code with cryptography that quantum computers will break (RSA, ECDSA, ECDH, Ed25519, X25519) and points it to ML-KEM, ML-DSA and hybrid TLS. A hook on every edit plus an MCP server. Zero dependencies.",
+      "author": {
+        "name": "Fábio Guerreiro",
+        "url": "https://github.com/FGuerreir0"
+      },
+      "homepage": "https://fguerreir0.github.io/quantumsafe/",
+      "repository": "https://github.com/FGuerreir0/quantumsafe",
+      "license": "MIT",
+      "category": "security",
+      "tags": ["security", "cryptography", "post-quantum", "pqc", "hooks", "mcp"]
+    }
+  ]
+}

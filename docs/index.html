@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quantumsafe</title>
+<meta name="description" content="Finds the cryptography in your code that quantum computers will break (RSA, ECDSA, ECDH, Ed25519, X25519), ranks it by urgency and tells you what to move to. CLI, Claude Code plugin, MCP server and GitHub Action.">
+<meta property="og:title" content="quantumsafe">
+<meta property="og:description" content="Find the cryptography quantum computers will break, and what to move to.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --ink: #16161a;
+    --muted: #64646c;
+    --rule: #dcd9d0;
+    --accent: #5a3df5;
+    --term: #121216;
+    --term-text: #d9d9e0;
+    --term-dim: #7c7c88;
+    --high: #ff5f6d;
+    --medium: #ffb84d;
+    --low: #4dc6ff;
+    --safe: #52e08a;
+    --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0e0e11; --ink: #ececf1; --muted: #9a9aa6; --rule: #2a2a31; --accent: #9b8aff; --term: #17171c; }
+  }
+  :root[data-theme="dark"] { --bg: #0e0e11; --ink: #ececf1; --muted: #9a9aa6; --rule: #2a2a31; --accent: #9b8aff; --term: #17171c; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  code, pre, .mono { font-family: var(--mono); }
+  code { font-size: .9em; }
+
+  header .wrap { display: flex; align-items: baseline; justify-content: space-between; padding-top: 26px; gap: 16px; }
+  .mark { font: 600 18px var(--mono); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  .mark span { color: var(--accent); }
+  header nav { display: flex; gap: 20px; font: 14px var(--mono); }
+  header nav a { color: var(--muted); text-decoration: none; }
+  header nav a:hover { color: var(--ink); }
+
+  .hero { padding: 70px 0 0; }
+  h1 { font: 600 clamp(30px, 5vw, 48px)/1.15 var(--sans); letter-spacing: -.025em; margin: 0 0 18px; max-width: 760px; }
+  .lede { color: var(--muted); font-size: 19px; max-width: 640px; margin: 0 0 28px; }
+
+  .cmd { display: inline-flex; align-items: center; gap: 14px; background: var(--term); color: var(--term-text); border-radius: 8px; padding: 12px 14px 12px 18px; font: 500 16px var(--mono); }
+  .cmd .p { color: var(--term-dim); }
+  .copy { font: 500 12px var(--mono); background: transparent; color: var(--term-dim); border: 1px solid #34343c; border-radius: 5px; padding: 4px 9px; cursor: pointer; }
+  .copy:hover { color: var(--term-text); border-color: #55555f; }
+
+  .term { background: var(--term); color: var(--term-text); border-radius: 10px; padding: 20px 22px; margin: 34px 0 0; overflow-x: auto; font: 13.5px/1.6 var(--mono); white-space: pre; }
+  .term .b { font-weight: 600; color: #fff; }
+  .term .d { color: var(--term-dim); } .term .h { color: var(--high); } .term .m { color: var(--medium); }
+  .term .l { color: var(--low); } .term .s { color: var(--safe); }
+
+  section { padding-top: 84px; }
+  h2 { font: 600 26px/1.25 var(--sans); letter-spacing: -.015em; margin: 0 0 14px; }
+  .label { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 8px; }
+  p { margin: 0 0 14px; max-width: 680px; }
+  .muted { color: var(--muted); }
+
+  /* timeline */
+  .timeline { margin: 28px 0 8px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+  .timeline div { padding: 14px 16px 0 0; position: relative; }
+  .timeline div::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); }
+  .timeline div:last-child::before { background: var(--high); border-color: var(--high); }
+  .timeline b { display: block; font: 600 14px var(--mono); }
+  .timeline span { color: var(--muted); font-size: 15px; }
+  @media (max-width: 640px) { .timeline { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--ink); } .timeline div { padding: 0 0 18px 20px; } .timeline div::before { top: 4px; left: -7px; } }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 15.5px; }
+  th, td { text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .pill { font: 600 12px var(--mono); padding: 2px 8px; border-radius: 4px; color: #111; white-space: nowrap; }
+  .pill.h { background: var(--high); } .pill.m { background: var(--medium); } .pill.l { background: var(--low); } .pill.s { background: var(--safe); }
+  @media (max-width: 640px) { table, thead, tbody, tr, td, th { display: block; } thead { display: none; } tr { border-bottom: 1px solid var(--rule); padding: 10px 0; } td { border: 0; padding: 3px 0; } }
+
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+  .way { border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; min-width: 0; }
+  .way h3 { font: 600 16px var(--mono); margin: 0 0 6px; }
+  .way p { font-size: 15px; color: var(--muted); margin: 0 0 12px; }
+  .way pre { margin: 0; background: var(--term); color: var(--term-text); border-radius: 6px; padding: 10px 12px; font-size: 12.5px; overflow-x: auto; }
+  @media (max-width: 760px) { .ways { grid-template-columns: 1fr; } }
+
+  .langs { columns: 2; column-gap: 32px; padding: 0; margin: 20px 0 0; list-style: none; font-size: 15.5px; }
+  .langs li { break-inside: avoid; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+  .langs b { font: 600 14px var(--mono); }
+  @media (max-width: 640px) { .langs { columns: 1; } }
+
+  ul.plain { padding-left: 20px; max-width: 680px; }
+  ul.plain li { margin-bottom: 8px; }
+
+  footer { margin-top: 100px; border-top: 1px solid var(--rule); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-top: 22px; padding-bottom: 40px; font: 13px var(--mono); color: var(--muted); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#">quantum<span>safe</span></a>
+    <nav>
+      <a href="#run">Install</a>
+      <a href="https://github.com/FGuerreir0/quantumsafe">GitHub</a>
+      <a href="https://www.npmjs.com/package/quantumsafe">npm</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Find the cryptography quantum computers will break.</h1>
+    <p class="lede">quantumsafe scans your code, configs and keys for RSA, elliptic curves and Diffie-Hellman, ranks what it finds by how urgent it is, and tells you what to move to.</p>
+    <div class="cmd"><span><span class="p">$</span> npx quantumsafe</span><button class="copy" data-copy="npx quantumsafe">copy</button></div>
+
+<div class="term" aria-label="Example output"><span class="b">quantumsafe</span>  <span class="d">3 files scanned</span>
+
+<span class="h b">HIGH    key exchange and encryption: harvest now, decrypt later  (3)</span>
+  <span class="b">deploy/sshd_config:1:1</span>  SSH KexAlgorithms without a post-quantum hybrid
+    <span class="d">KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256</span>
+    <span class="h">→</span> Put mlkem768x25519-sha256 (OpenSSH 9.9+) first in KexAlgorithms.
+  <span class="b">src/auth.ts:5:41</span>  RSA encryption (crypto.publicEncrypt)
+    <span class="h">→</span> Encapsulate a key with ML-KEM-768 and encrypt the data with AES-256-GCM.
+  <span class="b">src/auth.ts:6:24</span>  ECDH key exchange (crypto.createECDH)
+
+<span class="m b">MEDIUM  signatures and keys  (2)</span>
+  <span class="b">src/auth.ts:4:35</span>  RSA key pair generated with node:crypto
+  <span class="b">src/auth.ts:7:82</span>  JWT signing algorithm RS256
+
+<span class="s b">Already post-quantum  (1)</span>
+  src/pq.ts:1  ML-KEM/ML-DSA library imported (@noble/post-quantum/ml-kem)
+
+<span class="b">Summary</span>  <span class="h">3 high</span> · <span class="m">2 medium</span> · <span class="l">0 low</span> · <span class="s">1 already post-quantum</span></div>
+  </div>
+
+  <section>
+    <div class="label">Why now</div>
+    <h2>The problem starts before the quantum computer exists.</h2>
+    <p>A large enough quantum computer breaks RSA, ECDSA, ECDH, Ed25519, X25519 and Diffie-Hellman. Nobody knows when one will exist. But encrypted traffic can be recorded today and kept until then.</p>
+    <div class="timeline">
+      <div><b>Today</b><span>Your TLS session uses ECDH. Someone records it.</span></div>
+      <div><b>Years pass</b><span>The recording sits in storage, unreadable.</span></div>
+      <div><b>Quantum computer</b><span>The key exchange is broken and the recording is decrypted.</span></div>
+    </div>
+    <p class="muted">That's why key exchange comes first. NIST published the replacements in 2024: ML-KEM (FIPS 203) for key exchange, ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures. Its transition plan (IR 8547, draft) deprecates RSA and elliptic curves from 2030 and disallows them from 2035.</p>
+  </section>
+
+  <section>
+    <div class="label">What it reports</div>
+    <h2>Ranked by what to fix first.</h2>
+    <table>
+      <thead><tr><th>Priority</th><th>What</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill h">high</span></td><td>ECDH, DH, X25519, RSA encryption, TLS and SSH configs without a hybrid, committed private keys</td><td>Data recorded today can be decrypted later</td></tr>
+        <tr><td><span class="pill m">medium</span></td><td>RSA, ECDSA, Ed25519 and DSA signatures, JWT algorithms, certificates, SSH keys</td><td>Forging needs the quantum computer at the time, so start with long-lived keys</td></tr>
+        <tr><td><span class="pill l">low</span></td><td>AES-128, 3DES</td><td>Grover's algorithm halves symmetric strength; AES-256 is fine</td></tr>
+        <tr><td><span class="pill s">info</span></td><td>ML-KEM, ML-DSA, SLH-DSA, X25519MLKEM768</td><td>Already post-quantum</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:18px">Keys and certificates are read with node:crypto, so a PEM file reports its real algorithm and size: "RSA-2048 certificate for api.example.com, valid until 2027-03-01".</p>
+  </section>
+
+  <section id="agents">
+    <div class="label">For AI agents</div>
+    <h2>Stops your coding agent adding more of it.</h2>
+    <p>Agents reach for RSA and ECDH because that's what most code on the internet uses. The Claude Code plugin checks the code right after each edit, only the part the agent just wrote, and tells it what to use instead. It never blocks the edit.</p>
+<div class="term"><span class="d">● Write src/session.ts</span>
+<span class="h">quantumsafe:</span> the code just written to src/session.ts uses cryptography that quantum computers will break.
+
+  • ECDH key exchange (crypto.createECDH) (high priority)
+
+  <span class="h">→</span> Move to ML-KEM-768, ideally as the hybrid X25519MLKEM768 (TLS). Available in OpenSSL 3.5+,
+    Go 1.24 (crypto/mlkem), Java 24, and @noble/post-quantum for JS.
+
+<span class="d">● I'll switch the key exchange to ML-KEM-768 with @noble/post-quantum…</span></div>
+    <p class="muted" style="margin-top:16px">When the classical algorithm is really needed, say for a legacy device, the agent keeps it, adds a <code>quantumsafe-ignore</code> comment saying why, and tells you.</p>
+  </section>
+
+  <section id="run">
+    <div class="label">Install</div>
+    <h2>Four ways to run it.</h2>
+    <div class="ways">
+      <div class="way">
+        <h3>CLI</h3>
+        <p>No install needed. Exits 1 on high findings, so it works in any CI.</p>
+        <pre>npx quantumsafe
+npx quantumsafe --sarif > out.sarif</pre>
+      </div>
+      <div class="way">
+        <h3>Claude Code plugin</h3>
+        <p>The edit hook plus the MCP server.</p>
+        <pre>/plugin install quantumsafe --marketplace FGuerreir0/quantumsafe</pre>
+      </div>
+      <div class="way">
+        <h3>MCP server</h3>
+        <p>For any MCP client: check_code, scan_project, migration_guide.</p>
+        <pre>claude mcp add quantumsafe -- npx -y quantumsafe mcp</pre>
+      </div>
+      <div class="way">
+        <h3>GitHub Action</h3>
+        <p>A summary table, annotations on the lines, and optional SARIF.</p>
+        <pre>- uses: FGuerreir0/quantumsafe@v0.1.0
+  with:
+    fail-on: high</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Coverage</div>
+    <h2>What it reads.</h2>
+    <ul class="langs">
+      <li><b>JS / TS</b> node:crypto, Web Crypto, node-forge, jsonwebtoken, tweetnacl, @noble</li>
+      <li><b>Python</b> cryptography, PyCryptodome, rsa, ecdsa, PyNaCl, paramiko</li>
+      <li><b>Go</b> crypto/rsa, ecdsa, ecdh, ed25519, tls CurvePreferences</li>
+      <li><b>Java / Kotlin</b> JCA getInstance, Bouncy Castle PQC</li>
+      <li><b>C#</b> RSA, ECDsa, ECDiffieHellman, MLKem</li>
+      <li><b>Rust</b> RustCrypto, dalek, ring</li>
+      <li><b>PHP / Ruby</b> openssl, sodium, OpenSSL::PKey</li>
+      <li><b>Scripts</b> openssl genrsa, req -newkey, ssh-keygen -t</li>
+      <li><b>Config</b> sshd_config, nginx, Apache, openssl.cnf</li>
+      <li><b>Keys</b> PEM keys and certificates, SSH public keys</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="label">Limits</div>
+    <h2>What it doesn't do.</h2>
+    <ul class="plain muted">
+      <li>It finds where an algorithm is chosen, not every later use of a key, and it doesn't follow values across files.</li>
+      <li>It reads your source, not dependencies' internals. A library that picks RSA by itself won't show unless you name the algorithm.</li>
+      <li>MD5 and SHA-1 are out of scope: they're broken today, not by quantum computers.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>quantumsafe · MIT · zero dependencies</span>
+    <span><a href="https://github.com/FGuerreir0/quantumsafe">GitHub</a> · <a href="https://www.npmjs.com/package/quantumsafe">npm</a> · <a href="https://buymeacoffee.com/fabioguerreiro">Buy me a coffee</a></span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'copied'; setTimeout(() => { b.textContent = 'copy' }, 1500) } catch {}
+  }))
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "name": "quantumsafe",
+  "mcpName": "io.github.FGuerreir0/quantumsafe",
+  "version": "0.1.0",
+  "description": "Finds the cryptography in your code that quantum computers will break (RSA, ECDSA, ECDH, Ed25519, X25519, DH), ranks it by urgency, and tells you what to move to: ML-KEM, ML-DSA, hybrid TLS. CLI with SARIF output for CI.",
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "quantum",
+    "cryptography",
+    "crypto-agility",
+    "ml-kem",
+    "ml-dsa",
+    "kyber",
+    "dilithium",
+    "rsa",
+    "ecdsa",
+    "security",
+    "sarif",
+    "lint",
+    "scanner",
+    "harvest-now-decrypt-later",
+    "mcp",
+    "mcp-server",
+    "claude-code",
+    "claude-code-plugin",
+    "ai-agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FGuerreir0/quantumsafe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FGuerreir0/quantumsafe/issues"
+  },
+  "license": "MIT",
+  "author": "Fábio Guerreiro",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "bin": {
+    "quantumsafe": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    ".claude-plugin/plugin.json",
+    "hooks"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "typecheck": "tsc",
+    "test": "tsx tests/test.ts",
+    "dev": "tsx src/cli.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.39",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "homepage": "https://fguerreir0.github.io/quantumsafe/"
+}

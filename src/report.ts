@@ -1,0 +1,105 @@
+import type { Finding, Priority, ScanResult } from './types'
+
+const HEADINGS: Record<Exclude<Priority, 'info'>, string> = {
+  high: 'HIGH    key exchange and encryption: harvest now, decrypt later',
+  medium: 'MEDIUM  signatures and keys',
+  low: 'LOW     symmetric crypto weakened by Grover',
+}
+
+interface Paint { bold: (s: string) => string; dim: (s: string) => string; red: (s: string) => string; yellow: (s: string) => string; cyan: (s: string) => string; green: (s: string) => string }
+
+export function paint(color: boolean): Paint {
+  const wrap = (code: number) => (s: string) => color ? `\x1b[${code}m${s}\x1b[0m` : s
+  return { bold: wrap(1), dim: wrap(2), red: wrap(31), yellow: wrap(33), cyan: wrap(36), green: wrap(32) }
+}
+
+export function counts(findings: Finding[]): Record<Priority, number> {
+  const c: Record<Priority, number> = { high: 0, medium: 0, low: 0, info: 0 }
+  for (const f of findings) c[f.priority]++
+  return c
+}
+
+/** The human-readable report. */
+export function formatText(result: ScanResult, color = false): string {
+  const p = paint(color)
+  const tone: Record<Priority, (s: string) => string> = { high: p.red, medium: p.yellow, low: p.cyan, info: p.green }
+  const out: string[] = []
+  out.push(`${p.bold('quantumsafe')}  ${p.dim(`${result.filesScanned} files scanned in ${result.root}`)}`)
+  const c = counts(result.findings)
+
+  const shownFixes = new Set<string>()
+  for (const level of ['high', 'medium', 'low'] as const) {
+    const items = result.findings.filter(f => f.priority === level)
+    if (items.length === 0) continue
+    out.push('', tone[level](p.bold(`${HEADINGS[level]}  (${items.length})`)))
+    for (const f of items) {
+      out.push(`  ${p.bold(`${f.file}:${f.line}:${f.column}`)}  ${f.message}`)
+      out.push(`    ${p.dim(f.snippet)}`)
+      if (f.fix && !shownFixes.has(f.fix)) {
+        shownFixes.add(f.fix)
+        out.push(`    ${tone[level]('→')} ${f.fix}`)
+      }
+    }
+  }
+
+  const safe = result.findings.filter(f => f.priority === 'info')
+  if (safe.length) {
+    out.push('', p.green(p.bold(`Already post-quantum  (${safe.length})`)))
+    for (const f of safe) out.push(`  ${f.file}:${f.line}  ${f.message}`)
+  }
+
+  out.push('')
+  if (c.high + c.medium + c.low === 0) {
+    out.push(p.green(p.bold('No quantum-vulnerable cryptography found.')))
+  } else {
+    out.push(`${p.bold('Summary')}  ${p.red(`${c.high} high`)} · ${p.yellow(`${c.medium} medium`)} · ${p.cyan(`${c.low} low`)}${c.info ? ` · ${p.green(`${c.info} already post-quantum`)}` : ''}`)
+  }
+  return out.join('\n')
+}
+
+export function formatJson(result: ScanResult): string {
+  return JSON.stringify({ ...result, summary: counts(result.findings) }, null, 2)
+}
+
+/** SARIF 2.1.0, for GitHub code scanning and other CI viewers. Post-quantum mentions are left out. */
+export function formatSarif(result: ScanResult, version: string): string {
+  const findings = result.findings.filter(f => f.priority !== 'info')
+  const ruleIds = [...new Set(findings.map(f => f.rule))]
+  const level = (p: Priority) => (p === 'high' ? 'error' : p === 'medium' ? 'warning' : 'note')
+  const sarif = {
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    version: '2.1.0',
+    runs: [{
+      tool: {
+        driver: {
+          name: 'quantumsafe',
+          version,
+          informationUri: 'https://github.com/FGuerreir0/quantumsafe',
+          rules: ruleIds.map(id => {
+            const f = findings.find(x => x.rule === id)!
+            return {
+              id,
+              name: id,
+              shortDescription: { text: `Quantum-vulnerable cryptography (${f.category})` },
+              help: { text: f.fix },
+              properties: { tags: ['security', 'cryptography', 'post-quantum'] },
+            }
+          }),
+        },
+      },
+      results: findings.map(f => ({
+        ruleId: f.rule,
+        level: level(f.priority),
+        message: { text: `${f.message}. ${f.fix}` },
+        locations: [{
+          physicalLocation: {
+            artifactLocation: { uri: f.file },
+            region: { startLine: f.line, startColumn: f.column },
+          },
+        }],
+        properties: { algorithm: f.algorithm, category: f.category, priority: f.priority },
+      })),
+    }],
+  }
+  return JSON.stringify(sarif, null, 2)
+}
