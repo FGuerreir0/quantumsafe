@@ -1,4 +1,4 @@
-name: 'quantumsafe'
+name: 'quantumsafe: post-quantum crypto scanner'
 description: 'Find cryptography that quantum computers will break (RSA, ECDSA, ECDH, Ed25519, X25519) and get the post-quantum fix'
 author: 'Fábio Guerreiro'
 
