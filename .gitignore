@@ -7,3 +7,7 @@ dist/
 .DS_Store
 Thumbs.db
 coverage/
+
+# Private notes and registry tokens
+PUBLISHING.md
+.mcpregistry_*
