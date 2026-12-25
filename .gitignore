@@ -11,3 +11,4 @@ coverage/
 # Private notes and registry tokens
 PUBLISHING.md
 .mcpregistry_*
+release.ps1
