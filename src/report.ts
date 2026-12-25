@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import type { Finding, Priority, ScanResult } from './types'
 
 const HEADINGS: Record<Exclude<Priority, 'info'>, string> = {
@@ -19,21 +21,39 @@ export function counts(findings: Finding[]): Record<Priority, number> {
   return c
 }
 
-/** The human-readable report. */
-export function formatText(result: ScanResult, color = false): string {
+/**
+ * Where a finding's file is, as the person running the command would type it: relative to
+ * cwd when it is inside it, absolute otherwise, so editors and grep-mode can open it.
+ */
+function displayPath(result: ScanResult, file: string, cwd: string): string {
+  let base = result.root
+  try { if (fs.statSync(base).isFile()) base = path.dirname(base) } catch { /* root gone: keep it */ }
+  const abs = path.resolve(base, file)
+  const rel = path.relative(cwd, abs)
+  const shown = rel === '' || rel.startsWith('..') || path.isAbsolute(rel) ? abs : rel
+  return shown.split(path.sep).join('/')
+}
+
+/**
+ * The human-readable report. Every finding is one compiler-style `file:line:column: message`
+ * line with no indentation, which Emacs grep-mode, Vim's quickfix and terminal link detection
+ * all recognise. Headings start with `#`; snippet and fix go on indented lines below.
+ */
+export function formatText(result: ScanResult, color = false, cwd = process.cwd()): string {
   const p = paint(color)
   const tone: Record<Priority, (s: string) => string> = { high: p.red, medium: p.yellow, low: p.cyan, info: p.green }
+  const where = (f: Finding) => `${displayPath(result, f.file, cwd)}:${f.line}:${f.column}:`
   const out: string[] = []
-  out.push(`${p.bold('quantumsafe')}  ${p.dim(`${result.filesScanned} files scanned in ${result.root}`)}`)
+  out.push(p.dim(`# quantumsafe  ${result.filesScanned} files scanned in ${result.root}`))
   const c = counts(result.findings)
 
   const shownFixes = new Set<string>()
   for (const level of ['high', 'medium', 'low'] as const) {
     const items = result.findings.filter(f => f.priority === level)
     if (items.length === 0) continue
-    out.push('', tone[level](p.bold(`${HEADINGS[level]}  (${items.length})`)))
+    out.push('', tone[level](p.bold(`# ${HEADINGS[level]}  (${items.length})`)))
     for (const f of items) {
-      out.push(`  ${p.bold(`${f.file}:${f.line}:${f.column}`)}  ${f.message}`)
+      out.push(`${p.bold(where(f))} ${f.message}`)
       out.push(`    ${p.dim(f.snippet)}`)
       if (f.fix && !shownFixes.has(f.fix)) {
         shownFixes.add(f.fix)
@@ -44,15 +64,15 @@ export function formatText(result: ScanResult, color = false): string {
 
   const safe = result.findings.filter(f => f.priority === 'info')
   if (safe.length) {
-    out.push('', p.green(p.bold(`Already post-quantum  (${safe.length})`)))
-    for (const f of safe) out.push(`  ${f.file}:${f.line}  ${f.message}`)
+    out.push('', p.green(p.bold(`# Already post-quantum  (${safe.length})`)))
+    for (const f of safe) out.push(`${where(f)} ${f.message}`)
   }
 
   out.push('')
   if (c.high + c.medium + c.low === 0) {
-    out.push(p.green(p.bold('No quantum-vulnerable cryptography found.')))
+    out.push(p.green(p.bold('# No quantum-vulnerable cryptography found.')))
   } else {
-    out.push(`${p.bold('Summary')}  ${p.red(`${c.high} high`)} · ${p.yellow(`${c.medium} medium`)} · ${p.cyan(`${c.low} low`)}${c.info ? ` · ${p.green(`${c.info} already post-quantum`)}` : ''}`)
+    out.push(`# ${p.bold('Summary')}  ${p.red(`${c.high} high`)} · ${p.yellow(`${c.medium} medium`)} · ${p.cyan(`${c.low} low`)}${c.info ? ` · ${p.green(`${c.info} already post-quantum`)}` : ''}`)
   }
   return out.join('\n')
 }

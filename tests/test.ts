@@ -204,6 +204,15 @@ try {
   assert(r.filesScanned === 2, 'node_modules and lockfiles are skipped', r)
   assert(r.findings[0].priority === 'high' && r.findings[0].file === 'src/a.ts', 'findings are sorted most urgent first, with relative paths')
   assert(formatText(r).includes('src/a.ts:1:14'), 'text report shows file:line:column')
+  const grepLine = /^(.+):(\d+):(\d+): (.+)$/
+  const inside = formatText(r, false, tmp).split('\n')
+  assert(inside.includes('src/a.ts:1:14: ECDH key exchange (crypto.createECDH)') || inside.some(l => l.startsWith('src/a.ts:1:14: ')), 'text report has grep-style file:line:column: lines', inside)
+  assert(inside.filter(l => grepLine.test(l)).length === r.findings.length, 'every finding is one unindented grep-style line', inside)
+  assert(inside.every(l => l === '' || l.startsWith('#') || l.startsWith('    ') || grepLine.test(l)), 'other lines are # comments or indented', inside)
+  const outside = formatText(r, false, path.resolve(import.meta.dirname, '..')).split('\n').find(l => grepLine.test(l))!
+  assert(outside.startsWith(path.join(tmp, 'src', 'a.ts').split(path.sep).join('/') + ':1:14: '), 'files outside the working directory get absolute paths', outside)
+  const single = formatText(scan(path.join(tmp, 'src', 'a.ts')), false, tmp)
+  assert(single.includes('\nsrc/a.ts:1:14: '), 'a single scanned file is shown relative to the working directory', single)
 
   const sarif = JSON.parse(formatSarif(r, 'test'))
   assert(sarif.version === '2.1.0' && sarif.runs[0].results.length === 1 && sarif.runs[0].results[0].level === 'error', 'SARIF has one error and leaves out post-quantum mentions')

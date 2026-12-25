@@ -20,21 +20,25 @@ npx quantumsafe
 ```
 
 ```
-HIGH    key exchange and encryption: harvest now, decrypt later  (3)
-  deploy/sshd_config:1:1  SSH KexAlgorithms without a post-quantum hybrid
+# HIGH    key exchange and encryption: harvest now, decrypt later  (3)
+deploy/sshd_config:1:1: SSH KexAlgorithms without a post-quantum hybrid
     → Put mlkem768x25519-sha256 (OpenSSH 9.9+) or sntrup761x25519-sha512 (OpenSSH 8.5+) first in KexAlgorithms.
-  src/auth.ts:5:41  RSA encryption (crypto.publicEncrypt)
+src/auth.ts:5:41: RSA encryption (crypto.publicEncrypt)
     → Encapsulate a key with ML-KEM-768 and encrypt the data with AES-256-GCM instead.
-  src/auth.ts:6:24  ECDH key exchange (crypto.createECDH)
+src/auth.ts:6:24: ECDH key exchange (crypto.createECDH)
     → Move to ML-KEM-768, ideally as the hybrid X25519MLKEM768…
 
-MEDIUM  signatures and keys  (2)
-  src/auth.ts:4:35  RSA key pair generated with node:crypto
-  src/auth.ts:7:82  JWT signing algorithm RS256
+# MEDIUM  signatures and keys  (2)
+src/auth.ts:4:35: RSA key pair generated with node:crypto
+src/auth.ts:7:82: JWT signing algorithm RS256
 
-Already post-quantum  (1)
-  src/pq.ts:1  ML-KEM/ML-DSA library imported (@noble/post-quantum/ml-kem)
+# Already post-quantum  (1)
+src/pq.ts:1:1: ML-KEM/ML-DSA library imported (@noble/post-quantum/ml-kem)
 ```
+
+Every finding is one `file:line:column: message` line, so Emacs `grep-mode`, Vim's quickfix
+list and editor terminals can jump straight to it. Paths are relative to where you run the
+command, or absolute when the scanned folder is outside it.
 
 ## Why
 
