@@ -131,7 +131,7 @@ claude mcp add quantumsafe -- npx -y quantumsafe mcp     # included in the plugi
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: FGuerreir0/quantumsafe@v0.1.0
+- uses: FGuerreir0/quantumsafe@v0.2.0
   with:
     fail-on: high              # high (default), medium, low, never
     sarif-file: quantumsafe.sarif
