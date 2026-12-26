@@ -1,0 +1,36 @@
+name: Missed detection
+description: quantumsafe did not flag quantum-vulnerable cryptography
+title: "Missed detection: "
+labels: ["missed-detection"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove any secrets, private keys and private names before you paste.
+  - type: input
+    id: file-type
+    attributes:
+      label: Language or file type
+      placeholder: Python (.py), Terraform (.tf), nginx.conf
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that should be flagged
+      description: A small example is best.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: algorithm
+    attributes:
+      label: Algorithm, and why it is quantum-vulnerable
+      placeholder: ECDH P-256 key exchange. Shor's algorithm breaks it.
+  - type: input
+    id: library
+    attributes:
+      label: Library or API
+      description: Name, and a link to its docs if you have one.
+  - type: input
+    id: version
+    attributes:
+      label: quantumsafe version
+      description: Output of `quantumsafe --version`.

@@ -36,6 +36,24 @@ export const GUIDE: Record<string, GuideEntry> = {
     signatures: 'RustCrypto ml-dsa and slh-dsa crates.',
     tls: 'rustls supports X25519MLKEM768 with the aws-lc-rs provider.',
   },
+  c: {
+    keyExchange: 'OpenSSL 3.5+: EVP_PKEY_CTX_new_from_name(NULL, "ML-KEM-768", NULL). Or liboqs (OQS_KEM_new). BoringSSL and AWS-LC have ML-KEM too.',
+    signatures: 'OpenSSL 3.5+: ML-DSA and SLH-DSA through the same EVP API ("ML-DSA-65"). Or liboqs (OQS_SIG_new).',
+    tls: 'OpenSSL 3.5+ offers X25519MLKEM768 in its default TLS groups: drop group lists that leave it out. On BoringSSL or AWS-LC, check whether your version enables it by default.',
+  },
+  swift: {
+    keyExchange: 'CryptoKit on iOS 26 / macOS 26: MLKEM768, MLKEM1024, or the hybrid XWingMLKEM768X25519.',
+    signatures: 'CryptoKit on iOS 26 / macOS 26: MLDSA65, MLDSA87.',
+    tls: 'URLSession and Network.framework offer X25519MLKEM768 by default on iOS 26 / macOS 26; the server has to support it.',
+  },
+  cloud: {
+    keyExchange: 'Load balancer and CDN post-quantum TLS options vary by provider: check your provider\'s docs for a policy with X25519MLKEM768.',
+    signatures: 'AWS KMS: ML_DSA_44, ML_DSA_65 and ML_DSA_87 key specs. Google Cloud KMS: PQ_SIGN_ML_DSA_65 or PQ_SIGN_SLH_DSA_SHA2_128S. Public TLS certificates from ACM and other managed CAs are still RSA/ECDSA; AWS Private CA can issue ML-DSA certificates.',
+  },
+  kubernetes: {
+    keyExchange: 'ingress-nginx: ssl-ecdh-curve "X25519MLKEM768:X25519" needs a controller whose nginx is built on OpenSSL 3.5+. ingress-nginx was retired in March 2026: check the TLS group settings of the controller you move to.',
+    signatures: 'cert-manager keys are mostly RSA, ECDSA or Ed25519: ML-DSA (algorithm: MLDSA) is alpha in 1.22, behind the MLDSAPrivateKeys feature gate, and public CAs do not issue ML-DSA certificates yet. Fix key exchange first.',
+  },
   'tls servers': {
     keyExchange: 'OpenSSL 3.5+ offers X25519MLKEM768 by default. nginx built on it: ssl_ecdh_curve X25519MLKEM768:X25519; Caddy and Cloudflare negotiate it already.',
     signatures: 'Certificates stay RSA/ECDSA for now: public CAs do not issue ML-DSA certificates yet. Fix key exchange first.',
@@ -50,6 +68,8 @@ export const GUIDE_ALIASES: Record<string, string> = {
   js: 'javascript', ts: 'javascript', typescript: 'javascript', node: 'javascript', nodejs: 'javascript',
   py: 'python', golang: 'go', kotlin: 'java', jvm: 'java', 'c#': 'csharp', cs: 'csharp', dotnet: 'csharp', '.net': 'csharp',
   tls: 'tls servers', nginx: 'tls servers', apache: 'tls servers', openssl: 'tls servers', openssh: 'ssh',
+  'c++': 'c', cpp: 'c', 'objective-c': 'c', objc: 'c', ios: 'swift', macos: 'swift', apple: 'swift', cryptokit: 'swift',
+  aws: 'cloud', gcp: 'cloud', azure: 'cloud', kms: 'cloud', terraform: 'cloud', k8s: 'kubernetes', 'cert-manager': 'kubernetes', ingress: 'kubernetes',
 }
 
 export function guideFor(language: string): { name: string; entry: GuideEntry } | null {

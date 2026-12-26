@@ -3,10 +3,12 @@
 
 import { createInterface } from 'node:readline'
 import path from 'node:path'
+import { applyBaseline, readBaseline } from './baseline'
+import { findConfig, loadConfig, scanOptionsFrom } from './config'
 import { fileKind } from './files'
 import { formatGuide, guideFor, GUIDE } from './guide'
 import { counts } from './report'
-import { scan, scanText } from './scan'
+import { isTargetExcluded, scan, scanText } from './scan'
 import type { Finding } from './types'
 
 const KNOWN_PROTOCOL_VERSIONS = ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25']
@@ -79,7 +81,8 @@ function buildTools(): ToolDefinition[] {
       name: 'scan_project',
       description:
         'Scan a project folder for quantum-vulnerable cryptography, ranked by urgency: key exchange and encryption first ' +
-        '(data recorded today can be decrypted later), then signatures and keys, then AES-128. Follows .gitignore.',
+        '(data recorded today can be decrypted later), then signatures and keys, then AES-128. Follows .gitignore and the ' +
+        'project\'s quantumsafe.json (exclude, rules, baseline).',
       inputSchema: {
         type: 'object',
         properties: {
@@ -88,11 +91,20 @@ function buildTools(): ToolDefinition[] {
       },
       handler: (args) => {
         const target = typeof args.path === 'string' && args.path ? args.path : process.cwd()
-        const result = scan(target)
+        const found = findConfig(target)
+        const loaded = found ? loadConfig(found) : null
+        const options = scanOptionsFrom(loaded)
+        if (isTargetExcluded(target, options)) return `${target} is excluded by quantumsafe.json; nothing was scanned.`
+        let result = scan(target, options)
+        if (loaded?.config.baseline) {
+          const file = path.resolve(loaded.dir, loaded.config.baseline)
+          result = applyBaseline(result, readBaseline(file), file)
+        }
         const c = counts(result.findings)
         const bad = result.findings.filter(f => f.priority !== 'info')
         const head = `Scanned ${result.filesScanned} files in ${result.root}: ${c.high} high, ${c.medium} medium, ${c.low} low` +
-          (c.info ? `, ${c.info} already post-quantum.` : '.')
+          (c.info ? `, ${c.info} already post-quantum.` : '.') +
+          (result.baseline ? ` ${result.baseline.hidden} known findings hidden by the baseline.` : '')
         if (bad.length === 0) return `${head}\nNo quantum-vulnerable cryptography found.`
         return [head, '', ...listFindings(bad, true)].join('\n')
       },

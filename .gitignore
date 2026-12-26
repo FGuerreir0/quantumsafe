@@ -4,9 +4,19 @@ dist/
 *.tgz
 .npmrc
 .env
+.env.*
 .DS_Store
 Thumbs.db
 coverage/
+
+# Editors and local tools
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Output of local scans
+*.sarif
+cbom.json
 
 # Private notes and registry tokens
 PUBLISHING.md

@@ -1,0 +1,16 @@
+[
+  { "name": "digitalbazaar/forge", "tag": "v1.4.5", "ecosystem": "JavaScript (crypto library)" },
+  { "name": "auth0/node-jsonwebtoken", "tag": "v9.0.3", "ecosystem": "JavaScript (JWT)" },
+  { "name": "paramiko/paramiko", "tag": "4.0.0", "ecosystem": "Python (SSH)" },
+  { "name": "FiloSottile/age", "tag": "v1.3.2", "ecosystem": "Go" },
+  { "name": "jwtk/jjwt", "tag": "0.13.0", "ecosystem": "Java (JWT)" },
+  { "name": "jwt-dotnet/jwt", "tag": "20261220.1", "ecosystem": "C# (JWT)" },
+  { "name": "rustls/rustls", "tag": "v/0.23.49", "ecosystem": "Rust (TLS)" },
+  { "name": "phpseclib/phpseclib", "tag": "4.0.5", "ecosystem": "PHP" },
+  { "name": "jwt/ruby-jwt", "tag": "v3.5.0", "ecosystem": "Ruby (JWT)" },
+  { "name": "jedisct1/libsodium", "tag": "1.0.23-RELEASE", "ecosystem": "C (libsodium)" },
+  { "name": "openssh/openssh-portable", "tag": "V_10_6_P2", "ecosystem": "C (SSH, OpenSSL)" },
+  { "name": "vapor/jwt-kit", "tag": "5.9.2", "ecosystem": "Swift (CryptoKit)" },
+  { "name": "terraform-aws-modules/terraform-aws-kms", "tag": "v4.2.2", "ecosystem": "Terraform" },
+  { "name": "cert-manager/cert-manager", "tag": "v1.22.0", "ecosystem": "Kubernetes (YAML, Go)" }
+]

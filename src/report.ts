@@ -1,5 +1,7 @@
-import fs from 'node:fs'
 import path from 'node:path'
+import { fingerprint } from './baseline'
+import { isInside } from './paths'
+import { findingsBase } from './scan'
 import type { Finding, Priority, ScanResult } from './types'
 
 const HEADINGS: Record<Exclude<Priority, 'info'>, string> = {
@@ -26,9 +28,7 @@ export function counts(findings: Finding[]): Record<Priority, number> {
  * cwd when it is inside it, absolute otherwise, so editors and grep-mode can open it.
  */
 function displayPath(result: ScanResult, file: string, cwd: string): string {
-  let base = result.root
-  try { if (fs.statSync(base).isFile()) base = path.dirname(base) } catch { /* root gone: keep it */ }
-  const abs = path.resolve(base, file)
+  const abs = path.resolve(findingsBase(result.root), file)
   const rel = path.relative(cwd, abs)
   const shown = rel === '' || rel.startsWith('..') || path.isAbsolute(rel) ? abs : rel
   return shown.split(path.sep).join('/')
@@ -69,16 +69,39 @@ export function formatText(result: ScanResult, color = false, cwd = process.cwd(
   }
 
   out.push('')
+  const b = result.baseline
+  if (b) {
+    out.push(p.dim(`# ${b.hidden} known finding${b.hidden === 1 ? '' : 's'} hidden by the baseline ${b.file}`))
+    if (b.fixed) {
+      // Rewriting the baseline from a narrower scan would lose the entries outside it
+      const hint = isInside(result.root, path.dirname(path.resolve(cwd, b.file)))
+        ? `: run --write-baseline ${b.file} to drop ${b.fixed === 1 ? 'it' : 'them'}`
+        : ''
+      out.push(p.dim(`# ${b.fixed} baseline entr${b.fixed === 1 ? 'y is' : 'ies are'} gone (fixed or moved)${hint}`))
+    }
+  }
   if (c.high + c.medium + c.low === 0) {
-    out.push(p.green(p.bold('# No quantum-vulnerable cryptography found.')))
+    out.push(p.green(p.bold(b ? '# No new quantum-vulnerable cryptography.' : '# No quantum-vulnerable cryptography found.')))
   } else {
     out.push(`# ${p.bold('Summary')}  ${p.red(`${c.high} high`)} · ${p.yellow(`${c.medium} medium`)} · ${p.cyan(`${c.low} low`)}${c.info ? ` · ${p.green(`${c.info} already post-quantum`)}` : ''}`)
   }
   return out.join('\n')
 }
 
-export function formatJson(result: ScanResult): string {
-  return JSON.stringify({ ...result, summary: counts(result.findings) }, null, 2)
+/** Where each rule is documented: a heading per rule id in docs/rules.md. */
+export const RULES_DOC = 'https://github.com/FGuerreir0/quantumsafe/blob/main/docs/rules.md'
+
+/** Version of the --json output's shape. Raised only on a breaking change (a field removed or changed). */
+export const JSON_SCHEMA_VERSION = 1
+
+/** The --json output: schemaVersion first, then the scan, then a summary of counts per priority. */
+export function formatJson(result: ScanResult, version?: string): string {
+  return JSON.stringify({
+    schemaVersion: JSON_SCHEMA_VERSION,
+    ...(version ? { tool: { name: 'quantumsafe', version } } : {}),
+    ...result,
+    summary: counts(result.findings),
+  }, null, 2)
 }
 
 /** SARIF 2.1.0, for GitHub code scanning and other CI viewers. Post-quantum mentions are left out. */
@@ -102,6 +125,7 @@ export function formatSarif(result: ScanResult, version: string): string {
               name: id,
               shortDescription: { text: `Quantum-vulnerable cryptography (${f.category})` },
               help: { text: f.fix },
+              helpUri: `${RULES_DOC}#${id}`,
               properties: { tags: ['security', 'cryptography', 'post-quantum'] },
             }
           }),
@@ -111,6 +135,7 @@ export function formatSarif(result: ScanResult, version: string): string {
         ruleId: f.rule,
         level: level(f.priority),
         message: { text: `${f.message}. ${f.fix}` },
+        partialFingerprints: { 'quantumsafe/v1': fingerprint(f) },
         locations: [{
           physicalLocation: {
             artifactLocation: { uri: f.file },

@@ -31,9 +31,12 @@ export interface Finding {
   message: string
   /** What to move to */
   fix: string
-  /** The source line, trimmed and cut */
+  /** The source line, trimmed, with whitespace collapsed, pasted keys left out, and cut */
   snippet: string
 }
+
+/** What a rule can be set to in the config: turned off, or moved to another priority. */
+export type RuleSetting = 'off' | Exclude<Priority, 'info'>
 
 export interface ScanOptions {
   /** Directory names to skip, on top of the defaults (node_modules, .git, dist…) */
@@ -44,10 +47,34 @@ export interface ScanOptions {
   includeSafe?: boolean
   /** Inside a git repository, skip what .gitignore excludes. Default true */
   useGitignore?: boolean
+  /**
+   * Files and folders to skip, gitignore-style: "vendor" or "*_test.go" match a name at any
+   * depth; "src/generated" (with a slash) is relative to `excludeBase`.
+   */
+  exclude?: string[]
+  /** Folder that anchored `exclude` patterns are relative to. Default: the scanned folder (a scanned file's folder) */
+  excludeBase?: string
+  /** More exclude patterns, each group anchored at its own folder, added to `exclude` */
+  extraExclude?: { patterns: string[]; base: string }[]
+  /** Turn rules off or change their priority, by rule id: { "aes-128": "off", "jwt-alg": "low" } */
+  rules?: Record<string, RuleSetting>
+  /** Absolute paths checked only for keys and certificates, such as the config and baseline files */
+  skipFiles?: string[]
 }
 
 export interface ScanResult {
   root: string
   filesScanned: number
   findings: Finding[]
+  /** Set when a baseline was applied */
+  baseline?: BaselineSummary
+}
+
+export interface BaselineSummary {
+  /** The baseline file, as given */
+  file: string
+  /** Findings left out because the baseline already has them */
+  hidden: number
+  /** Baseline entries under the scanned path with no matching finding any more (fixed, or the code moved files) */
+  fixed: number
 }

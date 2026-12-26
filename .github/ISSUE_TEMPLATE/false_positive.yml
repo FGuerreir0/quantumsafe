@@ -1,0 +1,40 @@
+name: False positive
+description: quantumsafe flagged something it should not have
+title: "False positive: "
+labels: ["false-positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove any secrets, private keys and private names before you paste.
+        To hide a finding while you wait for a fix, put `quantumsafe-ignore` in a comment on that line.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      description: The "rule" field of the finding, from `quantumsafe --json`.
+      placeholder: jwt-alg
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code or config line
+      description: The flagged line, plus a few lines around it if they help.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: file-type
+    attributes:
+      label: File type or extension
+      placeholder: .ts, .yaml, Dockerfile
+  - type: textarea
+    id: why
+    attributes:
+      label: What it actually is, and why it should not be flagged
+  - type: input
+    id: version
+    attributes:
+      label: quantumsafe version
+      description: Output of `quantumsafe --version`.

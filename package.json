@@ -1,8 +1,8 @@
 {
   "name": "quantumsafe",
   "mcpName": "io.github.FGuerreir0/quantumsafe",
-  "version": "0.2.0",
-  "description": "Finds the cryptography in your code that quantum computers will break (RSA, ECDSA, ECDH, Ed25519, X25519, DH), ranks it by urgency, and tells you what to move to: ML-KEM, ML-DSA, hybrid TLS. CLI with SARIF output for CI.",
+  "version": "1.0.0",
+  "description": "Finds the cryptography in your code that quantum computers will break (RSA, ECDSA, ECDH, Ed25519, X25519, DH), ranks it by urgency, and tells you what to move to: ML-KEM, ML-DSA, hybrid TLS. SARIF and CycloneDX CBOM output for CI.",
   "keywords": [
     "post-quantum",
     "pqc",
@@ -24,7 +24,19 @@
     "mcp-server",
     "claude-code",
     "claude-code-plugin",
-    "ai-agent"
+    "ai-agent",
+    "post-quantum-cryptography",
+    "quantum-safe",
+    "pqc-migration",
+    "slh-dsa",
+    "x25519mlkem768",
+    "cbom",
+    "cyclonedx",
+    "sast",
+    "static-analysis",
+    "github-action",
+    "openssl",
+    "tls"
   ],
   "repository": {
     "type": "git",
@@ -53,7 +65,8 @@
     "dist",
     ".claude-plugin/plugin.json",
     ".claude-plugin/icon.png",
-    "hooks"
+    "hooks",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=20"
@@ -63,6 +76,7 @@
     "typecheck": "tsc",
     "test": "tsx tests/test.ts",
     "dev": "tsx src/cli.ts",
+    "bench": "tsx bench/precision.ts",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {

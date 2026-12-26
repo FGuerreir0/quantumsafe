@@ -1,0 +1,1348 @@
+{
+  "3des": [
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "lib/des.js",
+      "line": 187,
+      "algorithm": "3DES",
+      "snippet": "if(this.name.indexOf('3DES') === 0) {"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "paramiko/pkey.py",
+      "line": 55,
+      "algorithm": "3DES",
+      "snippet": "from cryptography.hazmat.decrepit.ciphers.algorithms import TripleDES"
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "rustls/src/manual/tlsvulns.rs",
+      "line": 103,
+      "algorithm": "3DES",
+      "snippet": "in the context of TLS support for 3DES, breaking confidentiality by analysing a large amount of attacker-induced traffic"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": ".github/scripts/setup-ssh-ubuntu.sh",
+      "line": 57,
+      "algorithm": "3DES",
+      "snippet": "Ciphers +aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "cipher.c",
+      "line": 88,
+      "algorithm": "3DES",
+      "snippet": "{ \"3des-cbc\",\t\t8, 24, 0, 0, CFLAG_CBC, EVP_des_ede3_cbc },"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "lib/des.js",
+      "line": 209,
+      "algorithm": "3DES",
+      "snippet": "registerAlgorithm('3DES-OFB', forge.cipher.modes.ofb);"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "paramiko/pkey.py",
+      "line": 57,
+      "algorithm": "3DES",
+      "snippet": "from cryptography.hazmat.primitives.ciphers.algorithms import TripleDES"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/Common/Formats/Keys/PKCS1.php",
+      "line": 70,
+      "algorithm": "3DES",
+      "snippet": "return new TripleDES(self::getEncryptionMode($matches[1]));"
+    }
+  ],
+  "aes-128": [
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "lib/oids.js",
+      "line": 107,
+      "algorithm": "AES-128",
+      "snippet": "_IN('2.16.840.1.101.3.4.1.2', 'aes128-CBC');"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "paramiko/pkey.py",
+      "line": 101,
+      "algorithm": "AES-128",
+      "snippet": "\"AES-128-CBC\": {"
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "admin/bench-measure.mk",
+      "line": 11,
+      "algorithm": "AES-128",
+      "snippet": "$(FLAMEGRAPH) perf-aes128-rustls.svg"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": ".github/scripts/setup-ssh-ubuntu.sh",
+      "line": 57,
+      "algorithm": "AES-128",
+      "snippet": "Ciphers +aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "cipher.c",
+      "line": 90,
+      "algorithm": "AES-128",
+      "snippet": "{ \"aes128-cbc\",\t\t16, 16, 0, 0, CFLAG_CBC, EVP_aes_128_cbc },"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "lib/pbe.js",
+      "line": 838,
+      "algorithm": "AES-128",
+      "snippet": "if(oid !== pki.oids['aes128-CBC'] &&"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "paramiko/transport.py",
+      "line": 179,
+      "algorithm": "AES-128",
+      "snippet": "\"aes128-ctr\","
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "rustls/src/manual/defaults.rs",
+      "line": 5,
+      "algorithm": "AES-128",
+      "snippet": "### Why is AES-256 preferred over AES-128?"
+    }
+  ],
+  "c-evp-symmetric": [
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "sshkey.c",
+      "line": 3324,
+      "algorithm": "AES-128",
+      "snippet": "const EVP_CIPHER *cipher = (len > 0) ? EVP_aes_128_cbc() : NULL;"
+    }
+  ],
+  "c-openssl-evp": [
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "ed25519-openssl.c",
+      "line": 53,
+      "algorithm": "Ed25519",
+      "snippet": "if ((ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_ED25519, NULL)) == NULL) {"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "ed25519-openssl.c",
+      "line": 141,
+      "algorithm": "Ed25519",
+      "snippet": "if ((pkey = EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519, NULL,"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "regress/misc/sk-dummy/sk-dummy.c",
+      "line": 334,
+      "algorithm": "EC",
+      "snippet": "if (EVP_PKEY_base_id(pk) != EVP_PKEY_EC) {"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "ssh-keygen.c",
+      "line": 697,
+      "algorithm": "RSA",
+      "snippet": "case EVP_PKEY_RSA:"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "ssh-pkcs11.c",
+      "line": 1276,
+      "algorithm": "RSA",
+      "snippet": "if (EVP_PKEY_base_id(evp) == EVP_PKEY_RSA) {"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "ssh-pkcs11.c",
+      "line": 1348,
+      "algorithm": "Ed25519",
+      "snippet": "} else if (EVP_PKEY_base_id(evp) == EVP_PKEY_ED25519) {"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "sshkey.c",
+      "line": 3370,
+      "algorithm": "Ed25519",
+      "snippet": "pkey = EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "sshkey.c",
+      "line": 3597,
+      "algorithm": "EC",
+      "snippet": "} else if (EVP_PKEY_base_id(pk) == EVP_PKEY_EC &&"
+    }
+  ],
+  "c-openssl-legacy": [
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "dh.c",
+      "line": 303,
+      "algorithm": "DH",
+      "snippet": "if (DH_generate_key(dh) == 0)"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "kexecdh.c",
+      "line": 53,
+      "algorithm": "EC",
+      "snippet": "if ((client_key = EC_KEY_new_by_curve_name(kex->ec_nid)) == NULL) {"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "kexecdh.c",
+      "line": 103,
+      "algorithm": "EC",
+      "snippet": "if (EC_KEY_generate_key(server_key) != 1) {"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "kexmlkem768ecdh.c",
+      "line": 69,
+      "algorithm": "EC",
+      "snippet": "if ((client_key = EC_KEY_new_by_curve_name(kex->ec_nid)) == NULL) {"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "kexmlkem768ecdh.c",
+      "line": 172,
+      "algorithm": "EC",
+      "snippet": "if (EC_KEY_generate_key(server_key) != 1) {"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "regress/misc/sk-dummy/sk-dummy.c",
+      "line": 367,
+      "algorithm": "ECDSA",
+      "snippet": "if ((sig = ECDSA_do_sign(sighash, sizeof(sighash), ec)) == NULL) {"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "regress/unittests/sshbuf/test_sshbuf_getput_crypto.c",
+      "line": 220,
+      "algorithm": "EC",
+      "snippet": "eck = EC_KEY_new_by_curve_name(ec256_nid);"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "ssh-ecdsa.c",
+      "line": 202,
+      "algorithm": "EC",
+      "snippet": "if ((ec_to = EC_KEY_new_by_curve_name(from->ecdsa_nid)) == NULL)"
+    }
+  ],
+  "c-sodium": [
+    {
+      "repo": "jedisct1/libsodium",
+      "file": "src/libsodium/crypto_box/crypto_box_easy.c",
+      "line": 21,
+      "algorithm": "X25519",
+      "snippet": "crypto_box_detached(unsigned char *c, unsigned char *mac,"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "crypto_api.h",
+      "line": 64,
+      "algorithm": "Ed25519",
+      "snippet": "int\tcrypto_sign_ed25519_detached(unsigned char *, unsigned long long *,"
+    },
+    {
+      "repo": "jedisct1/libsodium",
+      "file": "src/libsodium/crypto_box/curve25519xchacha20poly1305/box_seal_curve25519xchacha20poly1305.c",
+      "line": 46,
+      "algorithm": "X25519",
+      "snippet": "ret = crypto_box_curve25519xchacha20poly1305_easy("
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "crypto_api.h",
+      "line": 118,
+      "algorithm": "ML-DSA",
+      "snippet": "int crypto_sign_mldsa44_keypair(uint8_t pk[MLDSA44_PUBLICKEYBYTES],"
+    },
+    {
+      "repo": "jedisct1/libsodium",
+      "file": "src/libsodium/crypto_sign/crypto_sign.c",
+      "line": 64,
+      "algorithm": "Ed25519",
+      "snippet": "return crypto_sign_ed25519(sm, smlen_p, m, mlen, sk);"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "ed25519.c",
+      "line": 4487,
+      "algorithm": "Ed25519",
+      "snippet": "crypto_sign_ed25519_seed_keypair(unsigned char *pk, unsigned char *sk,"
+    },
+    {
+      "repo": "jedisct1/libsodium",
+      "file": "src/libsodium/include/sodium/crypto_box.h",
+      "line": 52,
+      "algorithm": "X25519",
+      "snippet": "int crypto_box_seed_keypair(unsigned char *pk, unsigned char *sk,"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "kexc25519.c",
+      "line": 43,
+      "algorithm": "X25519",
+      "snippet": "extern int crypto_scalarmult_curve25519(u_char a[CURVE25519_SIZE],"
+    }
+  ],
+  "cloud-kms-key": [
+    {
+      "repo": "terraform-aws-modules/terraform-aws-kms",
+      "file": "examples/complete/main.tf",
+      "line": 131,
+      "algorithm": "EC",
+      "snippet": "customer_master_key_spec = \"ECC_NIST_P256\""
+    }
+  ],
+  "cmd-openssl": [
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/pocs/ghsa-v534-89xw-5wvm.sh",
+      "line": 51,
+      "algorithm": "RSA-2048",
+      "snippet": "q openssl req -x509 -newkey rsa:2048 -nodes -keyout root.key -out root.pem -days 3650 -sha256 \\"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": ".github/setup_ci.sh",
+      "line": 42,
+      "algorithm": "RSA",
+      "snippet": "openssl genpkey -quiet -algorithm RSA -out private_key.pem -pkeyopt rsa_keygen_bits:2048"
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "scripts/generate-certificates.sh",
+      "line": 24,
+      "algorithm": "EC",
+      "snippet": "openssl ecparam -name prime256v1 -genkey -noout -out root_key.pem"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/pocs/ghsa-v534-89xw-5wvm.sh",
+      "line": 54,
+      "algorithm": "RSA-2048",
+      "snippet": "q openssl req -newkey rsa:2048 -nodes -keyout inter.key -out inter.csr -subj \"/CN=Constrained Intermediate CA\""
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "scripts/generate-certificates.sh",
+      "line": 30,
+      "algorithm": "EC",
+      "snippet": "openssl ecparam -name prime256v1 -genkey -noout -out intermediate_key.pem"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/pocs/ghsa-v534-89xw-5wvm.sh",
+      "line": 57,
+      "algorithm": "RSA-2048",
+      "snippet": "q openssl req -newkey rsa:2048 -nodes -keyout leaf-$l.key -out leaf-$l.csr -subj \"/O=Test leaf $l\""
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "scripts/generate-certificates.sh",
+      "line": 45,
+      "algorithm": "EC",
+      "snippet": "openssl ecparam -name prime256v1 -genkey -noout -out leaf_key.pem"
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "scripts/generate-certificates.sh",
+      "line": 55,
+      "algorithm": "EC",
+      "snippet": "openssl ecparam -name prime256v1 -genkey -noout -out expired_leaf_key.pem"
+    }
+  ],
+  "cmd-ssh-keygen": [
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": ".github/scripts/setup-ssh-macos.sh",
+      "line": 26,
+      "algorithm": "RSA",
+      "snippet": "ssh-keygen -t rsa -b 1024 -f \"$HOME/.ssh/id_rsa\" -q -N \"\""
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "regress/unittests/authopt/testdata/mktestdata.sh",
+      "line": 9,
+      "algorithm": "Ed25519",
+      "snippet": "ssh-keygen -q -f ca_key -t ed25519 -C CA -N ''"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": ".github/scripts/setup-ssh-ubuntu.sh",
+      "line": 36,
+      "algorithm": "RSA",
+      "snippet": "ssh-keygen -t rsa -b 2048 -f \"$HOME/.ssh/id_rsa\" -q -N \"\""
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "regress/unittests/sshkey/mktestdata.sh",
+      "line": 68,
+      "algorithm": "RSA",
+      "snippet": "ssh-keygen -t rsa -b 1024 -C \"RSA test key #1\" -N \"\" -f rsa_1 -m PEM"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": ".github/scripts/setup-ssh-ubuntu.sh",
+      "line": 54,
+      "algorithm": "ECDSA",
+      "snippet": "sudo ssh-keygen -q -t ecdsa -b 384 -N '' -f /etc/ssh/ssh_host_ecdsa384_key"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "regress/unittests/sshkey/mktestdata.sh",
+      "line": 70,
+      "algorithm": "Ed25519",
+      "snippet": "ssh-keygen -t ed25519 -C \"ED25519 test key #1\" -N \"\" -f ed25519_1"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": ".github/scripts/setup-ssh-ubuntu.sh",
+      "line": 55,
+      "algorithm": "ECDSA",
+      "snippet": "sudo ssh-keygen -q -t ecdsa -b 521 -N '' -f /etc/ssh/ssh_host_ecdsa521_key"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "regress/unittests/sshkey/mktestdata.sh",
+      "line": 74,
+      "algorithm": "Ed25519",
+      "snippet": "ssh-keygen -w \"$SK_DUMMY\" -t ed25519-sk -C \"ED25519-SK test key #1\" \\"
+    }
+  ],
+  "cs-create": [
+    {
+      "repo": "jwt-dotnet/jwt",
+      "file": "tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmFactoryTests.cs",
+      "line": 18,
+      "algorithm": "ECDSA",
+      "snippet": "var publicKey = ECDsa.Create(ECCurve.NamedCurves.nistP256);"
+    },
+    {
+      "repo": "jwt-dotnet/jwt",
+      "file": "tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmFactoryTests.cs",
+      "line": 54,
+      "algorithm": "ECDSA",
+      "snippet": "using var publicKey = ECDsa.Create(ECCurve.NamedCurves.nistP256);"
+    },
+    {
+      "repo": "jwt-dotnet/jwt",
+      "file": "tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs",
+      "line": 33,
+      "algorithm": "RSA",
+      "snippet": "var publicKey = new RSACryptoServiceProvider();"
+    },
+    {
+      "repo": "jwt-dotnet/jwt",
+      "file": "tests/JWT.Tests.Common/Algorithms/RSAlgorithmFactoryTests.cs",
+      "line": 88,
+      "algorithm": "RSA",
+      "snippet": "var publicKey = new RSACryptoServiceProvider();"
+    },
+    {
+      "repo": "jwt-dotnet/jwt",
+      "file": "tests/JWT.Tests.Common/Algorithms/RSAlgorithmTests.cs",
+      "line": 31,
+      "algorithm": "RSA",
+      "snippet": "var publicKey = new RSACryptoServiceProvider();"
+    },
+    {
+      "repo": "jwt-dotnet/jwt",
+      "file": "tests/JWT.Tests.Common/Builder/JwtBuilderEncodeTests.cs",
+      "line": 378,
+      "algorithm": "ECDSA",
+      "snippet": "var privateKey = ECDsa.Create(ECCurve.NamedCurves.nistP256);"
+    },
+    {
+      "repo": "jwt-dotnet/jwt",
+      "file": "tests/JWT.Tests.Common/JwtUrlEncoderParityTests.cs",
+      "line": 311,
+      "algorithm": "ECDSA",
+      "snippet": "var key = new RecordingECDsa(ECDsa.Create(ECCurve.NamedCurves.nistP256));"
+    },
+    {
+      "repo": "jwt-dotnet/jwt",
+      "file": "tests/JWT.Tests.Common/Models/TestData.cs",
+      "line": 121,
+      "algorithm": "RSA",
+      "snippet": "var rsa = RSA.Create();"
+    }
+  ],
+  "deps-crypto-library": [
+    {
+      "repo": "paramiko/paramiko",
+      "file": "pyproject.toml",
+      "line": 15,
+      "algorithm": "X25519/Ed25519",
+      "snippet": "\"pynacl>=1.5\","
+    },
+    {
+      "repo": "FiloSottile/age",
+      "file": "go.mod",
+      "line": 9,
+      "algorithm": "Ed25519",
+      "snippet": "filippo.io/edwards25519 v1.2.0"
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "Cargo.toml",
+      "line": 57,
+      "algorithm": "ECDSA",
+      "snippet": "ecdsa = \"0.16.8\""
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "Cargo.toml",
+      "line": 73,
+      "algorithm": "ECDSA",
+      "snippet": "p256 = { version = \"0.13.2\", default-features = false, features = [\"alloc\", \"ecdsa\", \"pkcs8\"] }"
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "Cargo.toml",
+      "line": 81,
+      "algorithm": "RSA",
+      "snippet": "rsa = { version = \"0.9\", features = [\"sha2\"], default-features = false }"
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "Cargo.toml",
+      "line": 96,
+      "algorithm": "X25519",
+      "snippet": "x25519-dalek = \"2\""
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "provider-example/Cargo.toml",
+      "line": 12,
+      "algorithm": "ECDSA",
+      "snippet": "ecdsa = { workspace = true }"
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "provider-example/Cargo.toml",
+      "line": 17,
+      "algorithm": "ECDSA",
+      "snippet": "p256 = { workspace = true }"
+    }
+  ],
+  "go-imports": [
+    {
+      "repo": "FiloSottile/age",
+      "file": "agessh/agessh_test.go",
+      "line": 9,
+      "algorithm": "Ed25519",
+      "snippet": "\"crypto/ed25519\""
+    },
+    {
+      "repo": "cert-manager/cert-manager",
+      "file": "internal/vault/vault_test.go",
+      "line": 23,
+      "algorithm": "RSA",
+      "snippet": "\"crypto/rsa\""
+    },
+    {
+      "repo": "FiloSottile/age",
+      "file": "agessh/agessh_test.go",
+      "line": 11,
+      "algorithm": "RSA",
+      "snippet": "\"crypto/rsa\""
+    },
+    {
+      "repo": "cert-manager/cert-manager",
+      "file": "pkg/controller/certificatesigningrequests/ca/ca_test.go",
+      "line": 21,
+      "algorithm": "ECDSA",
+      "snippet": "\"crypto/ecdsa\""
+    },
+    {
+      "repo": "FiloSottile/age",
+      "file": "agessh/agessh.go",
+      "line": 19,
+      "algorithm": "RSA",
+      "snippet": "\"crypto/rsa\""
+    },
+    {
+      "repo": "cert-manager/cert-manager",
+      "file": "pkg/util/pki/csr_test.go",
+      "line": 23,
+      "algorithm": "Ed25519",
+      "snippet": "\"crypto/ed25519\""
+    },
+    {
+      "repo": "FiloSottile/age",
+      "file": "agessh/encrypted_keys.go",
+      "line": 9,
+      "algorithm": "Ed25519",
+      "snippet": "\"crypto/ed25519\""
+    },
+    {
+      "repo": "cert-manager/cert-manager",
+      "file": "pkg/util/pki/generate_test.go",
+      "line": 21,
+      "algorithm": "ECDSA",
+      "snippet": "\"crypto/ecdsa\""
+    }
+  ],
+  "js-forge": [
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "examples/create-cert.js",
+      "line": 4,
+      "algorithm": "RSA",
+      "snippet": "var keys = forge.pki.rsa.generateKeyPair(2048);"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/legacy/common.js",
+      "line": 101,
+      "algorithm": "RSA",
+      "snippet": "var keys = forge.pki.rsa.generateKeyPair(bits);"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/pocs/ghsa-3cc4-3294-vgjf.js",
+      "line": 11,
+      "algorithm": "RSA",
+      "snippet": "const rootKeys = pki.rsa.generateKeyPair(2048);"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/pocs/ghsa-4f2g-8g52-xpr2.js",
+      "line": 30,
+      "algorithm": "RSA",
+      "snippet": "const subKey = pki.rsa.generateKeyPair(1024)"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/pocs/ghsa-6pgf-8pq2-6hv6.js",
+      "line": 29,
+      "algorithm": "RSA",
+      "snippet": "const keys = forge.pki.rsa.generateKeyPair(1024);"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/pocs/ghsa-h46v-rmh6-fq4f.js",
+      "line": 11,
+      "algorithm": "RSA",
+      "snippet": "return pki.rsa.generateKeyPair({ bits: 2048, e: 0x10001 });"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/security/cve-2025-12816.js",
+      "line": 13,
+      "algorithm": "RSA",
+      "snippet": "var keys = pki.rsa.generateKeyPair({bits: 1024, e: 0x10001});"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/unit/tls.js",
+      "line": 715,
+      "algorithm": "RSA",
+      "snippet": "var keys = forge.pki.rsa.generateKeyPair(512);"
+    }
+  ],
+  "js-keygen": [
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "lib/rsa.js",
+      "line": 998,
+      "algorithm": "RSA",
+      "snippet": "return _crypto.generateKeyPair('rsa', {"
+    },
+    {
+      "repo": "auth0/node-jsonwebtoken",
+      "file": "test/async_sign.tests.js",
+      "line": 64,
+      "algorithm": "RSA",
+      "snippet": "const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "lib/rsa.js",
+      "line": 1078,
+      "algorithm": "RSA",
+      "snippet": "var keypair = _crypto.generateKeyPairSync('rsa', {"
+    },
+    {
+      "repo": "auth0/node-jsonwebtoken",
+      "file": "test/async_sign.tests.js",
+      "line": 73,
+      "algorithm": "RSA",
+      "snippet": "const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/pocs/ghsa-m29p-c7xq-xwj3.js",
+      "line": 20,
+      "algorithm": "RSA",
+      "snippet": "const {privateKey} = crypto.generateKeyPairSync('rsa', {modulusLength: 2048});"
+    },
+    {
+      "repo": "auth0/node-jsonwebtoken",
+      "file": "test/jwt.hs.tests.js",
+      "line": 12,
+      "algorithm": "RSA",
+      "snippet": "const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/pocs/ghsa-ppp5-5v6c-4jwp.js",
+      "line": 80,
+      "algorithm": "RSA",
+      "snippet": "const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', {"
+    },
+    {
+      "repo": "auth0/node-jsonwebtoken",
+      "file": "test/jwt.malicious.tests.js",
+      "line": 19,
+      "algorithm": "RSA",
+      "snippet": "} = crypto.generateKeyPairSync('rsa', {modulusLength: 2048});"
+    }
+  ],
+  "js-webcrypto": [
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "lib/rsa.js",
+      "line": 1023,
+      "algorithm": "RSA",
+      "snippet": "name: 'RSASSA-PKCS1-v1_5',"
+    },
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "lib/rsa.js",
+      "line": 1048,
+      "algorithm": "RSA",
+      "snippet": "name: 'RSASSA-PKCS1-v1_5',"
+    }
+  ],
+  "jvm-getinstance": [
+    {
+      "repo": "jwtk/jjwt",
+      "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+      "line": 305,
+      "algorithm": "EC",
+      "snippet": "def fact = KeyFactory.getInstance(\"EC\")"
+    },
+    {
+      "repo": "jwtk/jjwt",
+      "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+      "line": 466,
+      "algorithm": "EC",
+      "snippet": "def fact = KeyFactory.getInstance(\"EC\")"
+    },
+    {
+      "repo": "jwtk/jjwt",
+      "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RsaSignatureAlgorithmTest.groovy",
+      "line": 104,
+      "algorithm": "RSA",
+      "snippet": "def gen = KeyPairGenerator.getInstance(\"RSA\")"
+    }
+  ],
+  "jwt-alg": [
+    {
+      "repo": "auth0/node-jsonwebtoken",
+      "file": "sign.js",
+      "line": 14,
+      "algorithm": "RSA",
+      "snippet": "const SUPPORTED_ALGS = ['RS256', 'RS384', 'RS512', 'ES256', 'ES384', 'ES512', 'HS256', 'HS384', 'HS512', 'none'];"
+    },
+    {
+      "repo": "jwtk/jjwt",
+      "file": "api/src/main/java/io/jsonwebtoken/Jwts.java",
+      "line": 227,
+      "algorithm": "RSA",
+      "snippet": "public static final SignatureAlgorithm RS256 = Jwts.get(REGISTRY, \"RS256\");"
+    },
+    {
+      "repo": "jwt-dotnet/jwt",
+      "file": "tests/JWT.Tests.Common/Algorithms/ECDSAAlgorithmFactoryTests.cs",
+      "line": 30,
+      "algorithm": "ECDSA",
+      "snippet": ".BeOfType<ES256Algorithm>(\"because Create should return an instance of ES256Algorithm when the algorithm name in the header is 'ES256'\");"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "tests/Unit/Crypt/EC/KeyTest.php",
+      "line": 911,
+      "algorithm": "ECDSA",
+      "snippet": "$key = '{\"alg\":\"ES256\",\"crv\":\"P-256\",\"ext\":true,\"key_ops\":[\"verify\"],\"kty\":\"EC\",\"x\":\"FKwqyGd4i2NAl8RUXCCBRCAIbcpeGyfyXwgA_AWHb8Y\",\"y\":\"njxh…"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "lib/jwt/jwa/ecdsa.rb",
+      "line": 41,
+      "algorithm": "ECDSA",
+      "snippet": "algorithm: 'ES256',"
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "FuzzTests/FuzzTests/DirectedFuzzTests.swift",
+      "line": 203,
+      "algorithm": "ECDSA",
+      "snippet": "\"x\":\"\\(parameters.x)\",\"y\":\"\\(parameters.y)\",\"alg\":\"ES256\"}]}"
+    },
+    {
+      "repo": "cert-manager/cert-manager",
+      "file": "third_party/forked/acme/jws_test.go",
+      "line": 416,
+      "algorithm": "ECDSA",
+      "snippet": "{\"ES256\", es256phead, testKeyEC.Public(), es256stdsig, es256jwsig, false},"
+    },
+    {
+      "repo": "auth0/node-jsonwebtoken",
+      "file": "test/async_sign.tests.js",
+      "line": 75,
+      "algorithm": "RSA",
+      "snippet": "jwt.sign({ foo: 'bar' }, privateKey, { algorithm: 'RS256', allowInsecureKeySizes: true }, done);"
+    }
+  ],
+  "k8s-cert-manager": [
+    {
+      "repo": "cert-manager/cert-manager",
+      "file": "test/fixtures/cert-manager-resources.yaml",
+      "line": 59,
+      "algorithm": "ECDSA",
+      "snippet": "algorithm: ECDSA"
+    }
+  ],
+  "pem": [
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/legacy/common.js",
+      "line": 1292,
+      "algorithm": "RSA-1024",
+      "snippet": "-----BEGIN RSA PRIVATE KEY-----"
+    },
+    {
+      "repo": "auth0/node-jsonwebtoken",
+      "file": "test/dsa-private.pem",
+      "line": 1,
+      "algorithm": "DSA-4096",
+      "snippet": "-----BEGIN DSA PRIVATE KEY-----"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "demos/test_rsa.key",
+      "line": 1,
+      "algorithm": "RSA-1024",
+      "snippet": "-----BEGIN RSA PRIVATE KEY-----"
+    },
+    {
+      "repo": "FiloSottile/age",
+      "file": "cmd/age/testdata/ed25519.txt",
+      "line": 22,
+      "algorithm": "Ed25519",
+      "snippet": "-----BEGIN OPENSSH PRIVATE KEY-----"
+    },
+    {
+      "repo": "jwtk/jjwt",
+      "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed25519.crt.pem",
+      "line": 16,
+      "algorithm": "Ed25519",
+      "snippet": "-----BEGIN CERTIFICATE-----"
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "bogo/keys/cert.pem",
+      "line": 1,
+      "algorithm": "RSA-2048",
+      "snippet": "-----BEGIN CERTIFICATE-----"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "tests/Unit/Crypt/DHTest.php",
+      "line": 32,
+      "algorithm": "DH",
+      "snippet": "-----BEGIN DH PARAMETERS-----"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "spec/fixtures/keys/ec256-private-v2.pem",
+      "line": 1,
+      "algorithm": "EC P-256",
+      "snippet": "-----BEGIN EC PRIVATE KEY-----"
+    }
+  ],
+  "php-openssl": [
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/DSA.php",
+      "line": 182,
+      "algorithm": "DSA",
+      "snippet": "if (self::$forcedEngine == 'OpenSSL' && !defined('OPENSSL_KEYTYPE_DSA')) {"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/DSA.php",
+      "line": 203,
+      "algorithm": "DSA",
+      "snippet": "if (self::$forcedEngine !== 'PHP' && defined('OPENSSL_KEYTYPE_DSA')) {"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/DSA.php",
+      "line": 209,
+      "algorithm": "DSA",
+      "snippet": "'private_key_type' => OPENSSL_KEYTYPE_DSA,"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/EC.php",
+      "line": 270,
+      "algorithm": "EC",
+      "snippet": "default => OPENSSL_KEYTYPE_EC"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/EC.php",
+      "line": 272,
+      "algorithm": "EC",
+      "snippet": "if ($params['private_key_type'] == OPENSSL_KEYTYPE_EC) {"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Math/BigInteger/Engines/OpenSSL.php",
+      "line": 61,
+      "algorithm": "RSA",
+      "snippet": "if (!openssl_public_encrypt($plaintext, $result, $key, OPENSSL_NO_PADDING)) {"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "tests/Unit/Crypt/RSA/ModeTest.php",
+      "line": 92,
+      "algorithm": "RSA",
+      "snippet": "$canOpenSSLDecrypt = openssl_private_decrypt("
+    }
+  ],
+  "php-sodium": [
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/EC.php",
+      "line": 230,
+      "algorithm": "Ed25519",
+      "snippet": "$kp = sodium_crypto_sign_keypair();"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/EC.php",
+      "line": 232,
+      "algorithm": "Ed25519",
+      "snippet": "$privatekey = EC::loadPrivateKeyFormat('libsodium', sodium_crypto_sign_secretkey($kp));"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/EC.php",
+      "line": 250,
+      "algorithm": "X25519",
+      "snippet": "$QA = sodium_crypto_box_publickey_from_secretkey($dA);"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/EC/Formats/Keys/Common.php",
+      "line": 457,
+      "algorithm": "X25519",
+      "snippet": "$QA = sodium_crypto_box_publickey_from_secretkey(str_pad($dA->toBytes(), 32, chr(0), STR_PAD_LEFT));"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/EC/PrivateKey.php",
+      "line": 164,
+      "algorithm": "Ed25519",
+      "snippet": "$result = sodium_crypto_sign_detached($message, $this->withPassword()->toString('libsodium'));"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "phpseclib/Crypt/EC/PublicKey.php",
+      "line": 82,
+      "algorithm": "Ed25519",
+      "snippet": "return sodium_crypto_sign_verify_detached($signature, $message, $this->toString('libsodium'));"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "tests/Unit/Crypt/EC/KeyTest.php",
+      "line": 514,
+      "algorithm": "Ed25519",
+      "snippet": "$kp = sodium_crypto_sign_keypair();"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "tests/Unit/Crypt/EC/KeyTest.php",
+      "line": 516,
+      "algorithm": "Ed25519",
+      "snippet": "$key = EC::loadFormat('libsodium', $expected = sodium_crypto_sign_secretkey($kp));"
+    }
+  ],
+  "pq-named": [
+    {
+      "repo": "FiloSottile/age",
+      "file": "cmd/age-keygen/keygen.go",
+      "line": 25,
+      "algorithm": "ML-KEM-768",
+      "snippet": "-pq                       Generate a post-quantum hybrid ML-KEM-768 + X25519 key pair."
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": ".github/workflows/daily-tests.yml",
+      "line": 129,
+      "algorithm": "X25519MLKEM768",
+      "snippet": "run: cargo run --locked -p rustls-post-quantum --example client | grep 'kex=X25519MLKEM768'"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "lib/jwt/jwa/ml_dsa.rb",
+      "line": 14,
+      "algorithm": "ML-DSA-44",
+      "snippet": "'ML-DSA-44' => { oid: '2.16.840.1.101.3.4.3.17', public_key_size: 1312, signature_size: 2420 }.freeze,"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "kex.h",
+      "line": 60,
+      "algorithm": "mlkem768x25519-sha256",
+      "snippet": "#define\tKEX_MLKEM768X25519_SHA256\t\"mlkem768x25519-sha256\""
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "FuzzTests/FuzzTests/DirectedFuzzGenerator.swift",
+      "line": 56,
+      "algorithm": "ML-DSA-44",
+      "snippet": "\"EdDSA\", \"ML-DSA-44\", \"ML-DSA-65\", \"ML-DSA-87\","
+    },
+    {
+      "repo": "cert-manager/cert-manager",
+      "file": "deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml",
+      "line": 440,
+      "algorithm": "ML-DSA-44",
+      "snippet": "If `algorithm` is `MLDSA` and `size` is not provided, the ML-DSA-44"
+    },
+    {
+      "repo": "FiloSottile/age",
+      "file": "extra/age-plugin-pq/plugin-pq.go",
+      "line": 25,
+      "algorithm": "ML-KEM-768",
+      "snippet": "age-plugin-pq is an age plugin for post-quantum hybrid ML-KEM-768 + X25519"
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "bogo/src/main.rs",
+      "line": 389,
+      "algorithm": "X25519MLKEM768",
+      "snippet": "aws_lc_rs::kx_group::X25519MLKEM768,"
+    }
+  ],
+  "py-cryptography": [
+    {
+      "repo": "paramiko/paramiko",
+      "file": "paramiko/ecdsakey.py",
+      "line": 26,
+      "algorithm": "EC",
+      "snippet": "from cryptography.hazmat.primitives.asymmetric import ec"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "paramiko/kex_ecdh_nist.py",
+      "line": 11,
+      "algorithm": "EC",
+      "snippet": "from cryptography.hazmat.primitives.asymmetric import ec"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "paramiko/rsakey.py",
+      "line": 26,
+      "algorithm": "RSA",
+      "snippet": "from cryptography.hazmat.primitives.asymmetric import rsa, padding"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/_util.py",
+      "line": 32,
+      "algorithm": "RSA",
+      "snippet": "from cryptography.hazmat.primitives.asymmetric import padding, rsa"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_kex.py",
+      "line": 31,
+      "algorithm": "EC",
+      "snippet": "from cryptography.hazmat.primitives.asymmetric import ec"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_kex.py",
+      "line": 34,
+      "algorithm": "X25519",
+      "snippet": "from cryptography.hazmat.primitives.asymmetric import x25519"
+    }
+  ],
+  "py-libraries": [
+    {
+      "repo": "paramiko/paramiko",
+      "file": "paramiko/ed25519key.py",
+      "line": 22,
+      "algorithm": "Ed25519",
+      "snippet": "import nacl.signing"
+    }
+  ],
+  "py-paramiko-keygen": [
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_client.py",
+      "line": 667,
+      "algorithm": "ECDSA",
+      "snippet": "host_key = paramiko.ECDSAKey.generate()"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_client.py",
+      "line": 672,
+      "algorithm": "RSA",
+      "snippet": "host_key = paramiko.RSAKey.generate(2048)"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_pkey.py",
+      "line": 214,
+      "algorithm": "RSA",
+      "snippet": "key = RSAKey.generate(1024)"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_pkey.py",
+      "line": 220,
+      "algorithm": "ECDSA",
+      "snippet": "key = ECDSAKey.generate()"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_pkey.py",
+      "line": 227,
+      "algorithm": "ECDSA",
+      "snippet": "key = ECDSAKey.generate(bits=256)"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_pkey.py",
+      "line": 234,
+      "algorithm": "ECDSA",
+      "snippet": "key = ECDSAKey.generate(bits=384)"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_pkey.py",
+      "line": 241,
+      "algorithm": "ECDSA",
+      "snippet": "key = ECDSAKey.generate(bits=521)"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_ssh_exception.py",
+      "line": 60,
+      "algorithm": "RSA",
+      "snippet": "got_key = RSAKey.generate(2048)"
+    }
+  ],
+  "rb-openssl": [
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "lib/jwt/jwa/ecdsa.rb",
+      "line": 15,
+      "algorithm": "EC",
+      "snippet": "raise_sign_error!(\"The given key is a #{signing_key.class}. It has to be an OpenSSL::PKey::EC instance\") unless signing_key.is_a?(::OpenSSL…"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "lib/jwt/jwk/ec.rb",
+      "line": 160,
+      "algorithm": "EC",
+      "snippet": "OpenSSL::PKey::EC::Group.new(curve),"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "spec/integration/readme_examples_spec.rb",
+      "line": 42,
+      "algorithm": "EC",
+      "snippet": "ecdsa_public = OpenSSL::PKey::EC.new(ecdsa_private.public_to_der)"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "spec/integration/readme_examples_spec.rb",
+      "line": 601,
+      "algorithm": "RSA",
+      "snippet": "jwk = JWT::JWK.new(OpenSSL::PKey::RSA.generate(2048), nil, kid_generator: JWT::JWK::Thumbprint)"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "spec/jwt/jwa/ml_dsa_spec.rb",
+      "line": 234,
+      "algorithm": "EC",
+      "snippet": "expect(described_class.key_algorithm(OpenSSL::PKey::EC.new('prime256v1'))).to be_nil"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "spec/jwt/jwa/rsa_spec.rb",
+      "line": 119,
+      "algorithm": "RSA",
+      "snippet": "context 'when the verification key is not an OpenSSL::PKey::RSA instance' do"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "spec/jwt/jwk/ec_spec.rb",
+      "line": 193,
+      "algorithm": "EC",
+      "snippet": "generator = OpenSSL::PKey::EC::Group.new(described_class.to_openssl_curve(crv)).generator"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "spec/jwt/jwk/rsa_spec.rb",
+      "line": 247,
+      "algorithm": "RSA",
+      "snippet": "expect(subject).to be_a(OpenSSL::PKey::RSA)"
+    }
+  ],
+  "rs-crates": [
+    {
+      "repo": "rustls/rustls",
+      "file": "provider-example/src/verify.rs",
+      "line": 2,
+      "algorithm": "RSA",
+      "snippet": "use rsa::signature::Verifier;"
+    },
+    {
+      "repo": "rustls/rustls",
+      "file": "provider-example/src/verify.rs",
+      "line": 3,
+      "algorithm": "RSA",
+      "snippet": "use rsa::{BigUint, RsaPublicKey, pkcs1v15, pss};"
+    }
+  ],
+  "ssh-public-key": [
+    {
+      "repo": "digitalbazaar/forge",
+      "file": "tests/unit/ssh.js",
+      "line": 42,
+      "algorithm": "RSA",
+      "snippet": "ssh-rsa AAAA…"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "demos/user_rsa_key.pub",
+      "line": 1,
+      "algorithm": "RSA",
+      "snippet": "ssh-rsa AAAA…"
+    },
+    {
+      "repo": "FiloSottile/age",
+      "file": "cmd/age/age_test.go",
+      "line": 127,
+      "algorithm": "Ed25519",
+      "snippet": "ssh-ed25519 AAAA…"
+    },
+    {
+      "repo": "phpseclib/phpseclib",
+      "file": "tests/Unit/Crypt/DSA/LoadDSAKeyTest.php",
+      "line": 281,
+      "algorithm": "DSA",
+      "snippet": "ssh-dss AAAA…"
+    },
+    {
+      "repo": "jwt/ruby-jwt",
+      "file": "spec/jwt/jwa/hmac_spec.rb",
+      "line": 209,
+      "algorithm": "RSA",
+      "snippet": "ssh-rsa AAAA…"
+    },
+    {
+      "repo": "openssh/openssh-portable",
+      "file": "regress/brokenkeys.sh",
+      "line": 13,
+      "algorithm": "RSA",
+      "snippet": "ssh-rsa AAAA…"
+    },
+    {
+      "repo": "paramiko/paramiko",
+      "file": "tests/test_hostkeys.py",
+      "line": 34,
+      "algorithm": "RSA",
+      "snippet": "ssh-rsa AAAA…"
+    },
+    {
+      "repo": "FiloSottile/age",
+      "file": "cmd/age/age_test.go",
+      "line": 137,
+      "algorithm": "RSA",
+      "snippet": "ssh-rsa AAAA…"
+    }
+  ],
+  "swift-cryptokit": [
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "Benchmarks/Signing/Signing.swift",
+      "line": 71,
+      "algorithm": "ML-DSA-65",
+      "snippet": "Benchmark(\"MLDSA65\", configuration: .init(thresholds: mldsaSigningThresholds)) { benchmark in"
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "Sources/JWTKit/ECDSA/P256+CurveType.swift",
+      "line": 12,
+      "algorithm": "ECDSA",
+      "snippet": "public typealias PrivateKey = P256.Signing.PrivateKey"
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "Sources/JWTKit/ECDSA/P384+CurveType.swift",
+      "line": 11,
+      "algorithm": "ECDSA",
+      "snippet": "public typealias Signature = P384.Signing.ECDSASignature"
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "Sources/JWTKit/ECDSA/P384+CurveType.swift",
+      "line": 45,
+      "algorithm": "ECDSA",
+      "snippet": "extension P384.Signing.PrivateKey: ECDSAPrivateKey {}"
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "Sources/JWTKit/ECDSA/P521+CurveType.swift",
+      "line": 41,
+      "algorithm": "ECDSA",
+      "snippet": "let signature = try P521.Signing.ECDSASignature(rawRepresentation: signature)"
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "Sources/JWTKit/EdDSA/EdDSA.swift",
+      "line": 32,
+      "algorithm": "Ed25519",
+      "snippet": "public init(backing: Curve25519.Signing.PublicKey) {"
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "Sources/JWTKit/EdDSA/EdDSA.swift",
+      "line": 156,
+      "algorithm": "Ed25519",
+      "snippet": "try Curve25519.Signing.PrivateKey(rawRepresentation: decodedD)"
+    },
+    {
+      "repo": "vapor/jwt-kit",
+      "file": "Sources/JWTKit/MLDSA/MLDSAType.swift",
+      "line": 25,
+      "algorithm": "ML-DSA-87",
+      "snippet": "extension MLDSA87: MLDSAType {"
+    }
+  ]
+}

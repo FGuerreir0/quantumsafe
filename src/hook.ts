@@ -5,7 +5,9 @@
 // Exit 2 on PostToolUse hands stderr back to the agent as feedback.
 
 import path from 'node:path'
+import { findConfig, loadConfig, type LoadedConfig } from './config'
 import { fileKind } from './files'
+import { compileExclude } from './glob'
 import { scanText } from './scan'
 import type { Finding } from './types'
 
@@ -47,12 +49,30 @@ export function editedText(input: Record<string, unknown> | undefined): { added:
   return { added: added.join('\n'), removed: removed.join('\n') }
 }
 
-/** Findings in the added text that the replaced text didn't already have. */
-export function newFindings(file: string, added: string, removed: string): Finding[] {
+/** The project's quantumsafe.json for a file, or null when there is none or it doesn't load. */
+function configFor(file: string): LoadedConfig | null {
+  try {
+    const found = findConfig(path.dirname(path.resolve(file)))
+    return found ? loadConfig(found) : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Findings in the added text that the replaced text didn't already have, after the
+ * project's quantumsafe.json (excluded files are silent, rule settings apply).
+ */
+export function newFindings(file: string, added: string, removed: string, config: LoadedConfig | null = configFor(file)): Finding[] {
   const kind = fileKind(file)
   if (!kind || !added) return []
-  const before = new Set(scanText(removed, file, kind).map(f => `${f.rule}:${f.algorithm}`))
-  return scanText(added, file, kind, false).filter(f => !before.has(`${f.rule}:${f.algorithm}`))
+  if (config?.config.exclude?.length) {
+    const abs = path.resolve(file)
+    if (compileExclude(config.config.exclude, config.dir)(abs, path.relative(config.dir, abs))) return []
+  }
+  const rules = config?.config.rules
+  const before = new Set(scanText(removed, file, kind, true, rules).map(f => `${f.rule}:${f.algorithm}`))
+  return scanText(added, file, kind, false, rules).filter(f => !before.has(`${f.rule}:${f.algorithm}`))
 }
 
 export function feedback(file: string, findings: Finding[]): string {
