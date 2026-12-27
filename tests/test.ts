@@ -222,6 +222,28 @@ try {
   assert(outside.startsWith(path.join(tmp, 'src', 'a.ts').split(path.sep).join('/') + ':1:14: '), 'files outside the working directory get absolute paths', outside)
   const single = formatText(scan(path.join(tmp, 'src', 'a.ts')), false, tmp)
   assert(single.includes('\nsrc/a.ts:1:14: '), 'a single scanned file is shown relative to the working directory', single)
+  {
+    // Within a priority, findings are grouped by message, the most frequent first
+    const text = [
+      `const a = createECDH('prime256v1')`,
+      `crypto.publicEncrypt(key, data)`,
+      `const b = createECDH('prime256v1')`,
+      `const c = createECDH('prime256v1')`,
+      `crypto.publicEncrypt(key, more)`,
+      `generateKeyPairSync('rsa', { modulusLength: 2048 })`,
+    ].join('\n') + '\n'
+    const findings = scanText(text, 'src/g.ts').filter(f => f.priority === 'high')
+    const out = formatText({ root: tmp, filesScanned: 1, findings }, false, tmp).split('\n')
+    const groups = out.filter(l => l.startsWith('## '))
+    const sizes = groups.map(l => Number(/\((\d+)\)$/.exec(l)?.[1]))
+    assert(groups.length >= 2 && sizes.every((n, i) => i === 0 || sizes[i - 1] >= n) && sizes.reduce((a, b) => a + b, 0) === findings.length, 'findings are grouped by message, the largest group first', out)
+    const first = out.indexOf(groups[0])
+    const firstLines = out.slice(first + 1).filter(l => grepLine.test(l)).slice(0, sizes[0])
+    assert(firstLines.every(l => l.endsWith(groups[0].slice(3).replace(/  \(\d+\)$/, ''))), 'each line under a group heading still carries the full message', firstLines)
+    const lines = firstLines.map(l => Number(grepLine.exec(l)![2]))
+    assert(lines.every((n, i) => i === 0 || lines[i - 1] < n), 'within a group, findings keep file and line order', lines)
+    assert(out.every(l => l === '' || l.startsWith('#') || l.startsWith('    ') || grepLine.test(l)), 'group headings are # comments, so the output stays grep-style', out)
+  }
 
   const sarif = JSON.parse(formatSarif(r, 'test'))
   assert(sarif.version === '2.1.0' && sarif.runs[0].results.length === 1 && sarif.runs[0].results[0].level === 'error', 'SARIF has one error and leaves out post-quantum mentions')

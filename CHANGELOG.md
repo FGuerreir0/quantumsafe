@@ -3,6 +3,14 @@
 All notable changes to quantumsafe. Versions follow [semantic versioning](https://semver.org);
 see the 1.0.0 entry for what is covered.
 
+## 1.1.0
+
+- **Text output is grouped**: within each priority, findings are grouped under a
+  `## <message>  (count)` heading, the most frequent first, so a large project reads as a short
+  list of kinds of problem. Every finding is still a full `file:line:column: message` line and
+  headings are `#` comments, so grep-mode and quickfix lists keep working. `--json`, `--sarif`
+  and `--cbom` are unchanged. Suggested by @forthrin in #1.
+
 ## 1.0.0
 
 The first stable release. From 1.0, these follow semantic versioning: a breaking change to

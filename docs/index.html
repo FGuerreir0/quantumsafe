@@ -42,7 +42,7 @@
     "priceCurrency": "USD"
   },
   "license": "https://github.com/FGuerreir0/quantumsafe/blob/main/LICENSE",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.1.0",
   "url": "https://fguerreir0.github.io/quantumsafe/",
   "image": "https://fguerreir0.github.io/quantumsafe/og.png",
   "downloadUrl": "https://www.npmjs.com/package/quantumsafe",
@@ -335,19 +335,27 @@
         <div class="bar"><i></i><i></i><i></i><span>terminal</span><button type="button" class="copy" id="replay" hidden>replay</button></div>
 <pre class="term" id="run-output"><span class="d">$</span> <span id="typed">npx quantumsafe</span><span class="caret" aria-hidden="true"></span>
 
-<span class="ln d"># quantumsafe  3 files scanned</span>
+<span class="ln d"># quantumsafe  4 files scanned</span>
 
 <span class="ln h b"># HIGH    key exchange and encryption: harvest now, decrypt later  (3)</span>
+
+<span class="ln h">## ECDH key exchange (crypto.createECDH)  (2)</span>
+<span class="ln"><span class="b">src/auth.ts:6:18:</span> ECDH key exchange (crypto.createECDH)</span>
+<span class="ln">    <span class="h">→</span> Move to ML-KEM-768, ideally as the hybrid X25519MLKEM768.</span>
+<span class="ln"><span class="b">src/session.ts:12:16:</span> ECDH key exchange (crypto.createECDH)</span>
+
+<span class="ln h">## SSH KexAlgorithms without a post-quantum hybrid  (1)</span>
 <span class="ln"><span class="b">deploy/sshd_config:1:1:</span> SSH KexAlgorithms without a post-quantum hybrid</span>
 <span class="ln">    <span class="d">KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256</span></span>
 <span class="ln">    <span class="h">→</span> Put mlkem768x25519-sha256 (OpenSSH 9.9+) or sntrup761x25519-sha512 (OpenSSH 8.5+) first in KexAlgorithms.</span>
-<span class="ln"><span class="b">src/auth.ts:5:18:</span> RSA encryption (crypto.publicEncrypt)</span>
-<span class="ln">    <span class="h">→</span> Encapsulate a key with ML-KEM-768 and encrypt the data with AES-256-GCM instead.</span>
-<span class="ln"><span class="b">src/auth.ts:6:18:</span> ECDH key exchange (crypto.createECDH)</span>
 
 <span class="ln m b"># MEDIUM  signatures and keys  (2)</span>
-<span class="ln"><span class="b">src/auth.ts:4:18:</span> RSA key pair generated with node:crypto</span>
+
+<span class="ln m">## JWT signing algorithm RS256  (1)</span>
 <span class="ln"><span class="b">src/auth.ts:7:47:</span> JWT signing algorithm RS256</span>
+
+<span class="ln m">## RSA key pair generated with node:crypto  (1)</span>
+<span class="ln"><span class="b">src/auth.ts:4:18:</span> RSA key pair generated with node:crypto</span>
 
 <span class="ln s b"># Already post-quantum  (1)</span>
 <span class="ln">src/pq.ts:1:22: ML-KEM/ML-DSA library imported (@noble/post-quantum/ml-kem)</span>
@@ -464,7 +472,7 @@ npx quantumsafe --cbom &gt; cbom.json</pre>
           <h3>GitHub Action</h3>
           <p>A summary table, annotations on the lines, and optional SARIF.</p>
           <pre>- uses: actions/checkout@v4
-- uses: FGuerreir0/quantumsafe@v1.0.0
+- uses: FGuerreir0/quantumsafe@v1.1.0
   with:
     fail-on: high              # high, medium, low, never (default: failOn from quantumsafe.json, or high)
     sarif-file: quantumsafe.sarif
@@ -518,7 +526,7 @@ npx quantumsafe --cbom &gt; cbom.json</pre>
       </div>
       <div class="window reveal">
         <div class="bar"><i></i><i></i><i></i><span>workflow step</span></div>
-<pre class="term">- uses: FGuerreir0/quantumsafe@v1.0.0
+<pre class="term">- uses: FGuerreir0/quantumsafe@v1.1.0
   with:
     cbom-file: cbom.json</pre>
       </div>

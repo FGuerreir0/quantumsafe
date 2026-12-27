@@ -39,6 +39,21 @@ function displayPath(result: ScanResult, file: string, cwd: string): string {
  * line with no indentation, which Emacs grep-mode, Vim's quickfix and terminal link detection
  * all recognise. Headings start with `#`; snippet and fix go on indented lines below.
  */
+/**
+ * Findings of one priority grouped by message, the most frequent first (then by message), so a
+ * large project reads as a short list of kinds of problem. Within a group the scan's order (file,
+ * line) is kept, and every line still carries its message, so the output stays grep-style.
+ */
+function byMessage(findings: Finding[]): Finding[][] {
+  const groups = new Map<string, Finding[]>()
+  for (const f of findings) {
+    const group = groups.get(f.message)
+    if (group) group.push(f)
+    else groups.set(f.message, [f])
+  }
+  return [...groups.values()].sort((a, b) => b.length - a.length || (a[0].message < b[0].message ? -1 : a[0].message > b[0].message ? 1 : 0))
+}
+
 export function formatText(result: ScanResult, color = false, cwd = process.cwd()): string {
   const p = paint(color)
   const tone: Record<Priority, (s: string) => string> = { high: p.red, medium: p.yellow, low: p.cyan, info: p.green }
@@ -52,12 +67,15 @@ export function formatText(result: ScanResult, color = false, cwd = process.cwd(
     const items = result.findings.filter(f => f.priority === level)
     if (items.length === 0) continue
     out.push('', tone[level](p.bold(`# ${HEADINGS[level]}  (${items.length})`)))
-    for (const f of items) {
-      out.push(`${p.bold(where(f))} ${f.message}`)
-      out.push(`    ${p.dim(f.snippet)}`)
-      if (f.fix && !shownFixes.has(f.fix)) {
-        shownFixes.add(f.fix)
-        out.push(`    ${tone[level]('→')} ${f.fix}`)
+    for (const group of byMessage(items)) {
+      out.push('', tone[level](`## ${group[0].message}  (${group.length})`))
+      for (const f of group) {
+        out.push(`${p.bold(where(f))} ${f.message}`)
+        out.push(`    ${p.dim(f.snippet)}`)
+        if (f.fix && !shownFixes.has(f.fix)) {
+          shownFixes.add(f.fix)
+          out.push(`    ${tone[level]('→')} ${f.fix}`)
+        }
       }
     }
   }
@@ -65,7 +83,10 @@ export function formatText(result: ScanResult, color = false, cwd = process.cwd(
   const safe = result.findings.filter(f => f.priority === 'info')
   if (safe.length) {
     out.push('', p.green(p.bold(`# Already post-quantum  (${safe.length})`)))
-    for (const f of safe) out.push(`${where(f)} ${f.message}`)
+    for (const group of byMessage(safe)) {
+      out.push('', p.green(`## ${group[0].message}  (${group.length})`))
+      for (const f of group) out.push(`${where(f)} ${f.message}`)
+    }
   }
 
   out.push('')

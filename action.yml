@@ -52,7 +52,7 @@ runs:
         BASELINE: ${{ inputs.baseline }}
         CBOM_FILE: ${{ inputs.cbom-file }}
       run: |
-        # Run the release this action is pinned to, so @v1.0.0 means the same scanner every time
+        # Run the release this action is pinned to, so @v1.1.0 means the same scanner every time
         VERSION=$(jq -r .version "$GITHUB_ACTION_PATH/package.json" 2>/dev/null || echo "")
         if [ -n "$VERSION" ] && npm view "quantumsafe@$VERSION" version >/dev/null 2>&1; then
           SPEC="quantumsafe@$VERSION"
